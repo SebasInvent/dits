@@ -19,20 +19,46 @@
 if (typeof JSON === "undefined") {
   JSON = {};
 }
-if (typeof JSON.stringify !== "function") {
+// No mira versiones: PRUEBA el stringify que haya en memoria y lo reemplaza
+// solo si esta roto. Asi un JSON nativo correcto nunca se pisa, y una version
+// defectuosa de este mismo polyfill se corrige en caliente con reload_aelib.py
+// (marcar version no servia: la v1 no dejaba marca y era indetectable).
+var _ditsJsonRoto = true;
+try {
+  _ditsJsonRoto = (typeof JSON.stringify !== "function") ||
+                  (JSON.stringify("a-b") !== '"a-b"') ||
+                  (JSON.stringify({ "k": "v" }) !== '{"k":"v"}');
+} catch (e) {
+  _ditsJsonRoto = true;
+}
+if (_ditsJsonRoto) {
+  JSON.__ditsPolyfill = 2;
   JSON.stringify = (function () {
-    var ESCAPES = {
-      '"': '\\"', "\\": "\\\\", "\b": "\\b", "\f": "\\f",
-      "\n": "\\n", "\r": "\\r", "\t": "\\t"
-    };
 
+    // TRAMPA DE EXTENDSCRIPT, medida en vivo el 2026-07-29:
+    //
+    //   var E = {"\n": "x"};  E["-"]  -->  NO da undefined, da algo truthy.
+    //
+    // Un lookup dinamico obj[caracter] resuelve contra cosas que no son claves
+    // propias, asi que la version anterior de quote() hacia `if (ESCAPES[c])` y
+    // con un simple guion concatenaba un objeto en vez del caracter: la cadena
+    // salia corrupta y evalScript devolvia vacio. Sintoma: TODO lo que
+    // devolviera un texto con "-" fallaba (nombres PostScript como
+    // "SpaceGrotesk-Bold", por ejemplo) mientras lo demas funcionaba.
+    //
+    // Por eso aqui va comparacion explicita, sin ningun lookup dinamico.
     function quote(s) {
       var out = '"';
       for (var i = 0; i < s.length; i++) {
         var c = s.charAt(i);
-        if (ESCAPES[c]) {
-          out += ESCAPES[c];
-        } else if (c < " ") {
+        if (c === '"') out += '\\"';
+        else if (c === "\\") out += "\\\\";
+        else if (c === "\b") out += "\\b";
+        else if (c === "\f") out += "\\f";
+        else if (c === "\n") out += "\\n";
+        else if (c === "\r") out += "\\r";
+        else if (c === "\t") out += "\\t";
+        else if (c < " ") {
           // caracteres de control: \u00XX con relleno a 4 digitos
           var hex = s.charCodeAt(i).toString(16);
           out += "\\u" + "0000".substring(hex.length) + hex;

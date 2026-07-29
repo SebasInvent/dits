@@ -52,7 +52,9 @@ var need = %s;
 for (var i = 0; i < need.length; i++) {
   if (typeof $.global.AELib[need[i]] !== "function") faltan.push(need[i]);
 }
-"recargada|" + need.length + "|" + (faltan.length ? faltan.join(",") : "-");
+// OJO: sin guiones en este retorno. Es el unico camino para reparar un
+// JSON.stringify roto en caliente, y la version rota reventaba justo con "-".
+"recargada|" + need.length + "|" + (faltan.length ? faltan.join(",") : "ninguna");
 """
 
 
@@ -69,7 +71,7 @@ def main():
     estado, total, faltan = jsx(script).split("|")
     print(f"AELib {estado} — {total} funciones verificadas")
     print("faltan:", faltan)
-    return 0 if faltan == "-" else 1
+    return 0 if faltan == "ninguna" else 1
 
 
 if __name__ == "__main__":

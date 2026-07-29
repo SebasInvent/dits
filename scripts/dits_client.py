@@ -71,7 +71,14 @@ def call(tool, params=None, app="aftereffects", timeout=150):
                     if not r.get("success"):
                         raise RuntimeError(f"{tool}: {r.get('error')}")
                     return r.get("data")
-                except json.JSONDecodeError:
+                except (json.JSONDecodeError, PermissionError, OSError):
+                    # JSONDecodeError: el archivo existe pero aun se esta
+                    # escribiendo.
+                    # PermissionError/OSError: solo en Windows. Alli un archivo
+                    # que el panel todavia tiene abierto NO se puede abrir para
+                    # lectura (en POSIX si), asi que el mismo instante que en
+                    # Mac daba un JSON a medias, aqui da un error de permisos.
+                    # Es la misma carrera: se reintenta igual.
                     time.sleep(0.1)
         time.sleep(0.15)
     raise TimeoutError(f"{tool}: sin respuesta en {timeout}s")
