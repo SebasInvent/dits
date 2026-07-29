@@ -30,8 +30,22 @@ const execFileP = promisify(execFile);
 const SELF_DIR = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(SELF_DIR, "..", "..", ".."); // dist -> mcp-server -> src -> repo
 const SCRIPTS_DIR = join(REPO_ROOT, "scripts");
-const VENV_PY = join(REPO_ROOT, ".venv-dits", "bin", "python");
-const HOST_PY = existsSync(VENV_PY) ? VENV_PY : "python3";
+// El venv cuelga de bin/ en POSIX y de Scripts/ en Windows, y el ejecutable de
+// respaldo tambien cambia: en Windows no existe "python3", solo "python".
+const IS_WIN = process.platform === "win32";
+const VENV_PY = IS_WIN
+  ? join(REPO_ROOT, ".venv-dits", "Scripts", "python.exe")
+  : join(REPO_ROOT, ".venv-dits", "bin", "python");
+const VENV_PY_ALT = IS_WIN
+  ? join(REPO_ROOT, ".venv", "Scripts", "python.exe")
+  : join(REPO_ROOT, ".venv", "bin", "python");
+const HOST_PY = existsSync(VENV_PY)
+  ? VENV_PY
+  : existsSync(VENV_PY_ALT)
+    ? VENV_PY_ALT
+    : IS_WIN
+      ? "python"
+      : "python3";
 
 async function runHost(script: string, args: string[], timeoutMs = 120000): Promise<unknown> {
   const { stdout } = await execFileP(HOST_PY, [join(SCRIPTS_DIR, script), ...args], {

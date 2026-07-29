@@ -53,15 +53,20 @@ def call(tool, params=None, app="aftereffects", timeout=150):
     cid = uuid.uuid4().hex[:12]
     payload = {"id": cid, "tool": tool, "params": params or {},
                "app": app, "timestamp": int(time.time() * 1000)}
-    with open(os.path.join(CMD, f"cmd_{cid}.json"), "w") as f:
-        json.dump(payload, f)
+    # encoding EXPLICITO en las dos puntas del puente. En Windows el default de
+    # open() es la codepage del sistema (cp1252), no UTF-8: sin esto cualquier
+    # acento del copy llega roto a AE y se renderiza mal ("Como" -> "CÃ³mo").
+    # ensure_ascii escapa los no-ASCII a \uXXXX, que es lo que el panel parsea
+    # sin ambiguedad.
+    with open(os.path.join(CMD, f"cmd_{cid}.json"), "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=True)
     rp = os.path.join(RES, f"res_{cid}.json")
     t0 = time.time()
     while time.time() - t0 < timeout:
         if os.path.exists(rp):
             for _ in range(10):
                 try:
-                    with open(rp) as f:
+                    with open(rp, encoding="utf-8") as f:
                         r = json.load(f)
                     if not r.get("success"):
                         raise RuntimeError(f"{tool}: {r.get('error')}")

@@ -149,7 +149,9 @@ if __name__ == "__main__":
     ap.add_argument("--marca", default="invent")
     ap.add_argument("--solo", type=int, help="indice del carrusel (1..N)")
     a = ap.parse_args()
-    g = json.load(open(a.guion))
+    # encoding explicito: en Windows el default de open() es cp1252 y los
+    # acentos del guion se leerian mal ("Como" -> "CÃ³mo") hasta el render.
+    g = json.load(open(a.guion, encoding="utf-8"))
     outdir = ruta(g["outdir"])
     cars = g["carruseles"]
     if a.solo:

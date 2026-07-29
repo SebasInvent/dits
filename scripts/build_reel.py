@@ -372,5 +372,6 @@ if __name__ == "__main__":
     ap.add_argument("--comp", default="INVENT_REEL")
     ap.add_argument("--no-render", action="store_true")
     a = ap.parse_args()
-    g = json.load(open(a.guion))
+    # encoding explicito: en Windows el default de open() es cp1252.
+    g = json.load(open(a.guion, encoding="utf-8"))
     construir(g, a.marca, a.comp, render=not a.no_render)

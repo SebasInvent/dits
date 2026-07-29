@@ -1,6 +1,101 @@
 // Dits MCP Bridge - After Effects ExtendScript Library (ES3)
 // This file is copied to cep-panels/after-effects/jsx/main.jsx
 
+// ---------------------------------------------------------------------------
+// Polyfill de JSON — IMPRESCINDIBLE, no es un extra.
+//
+// ExtendScript es ES3 y NO trae JSON. El panel envuelve CADA llamada en
+// JSON.stringify(...), asi que sin esto evalScript devuelve cadena vacia y
+// TODOS los tools fallan con "JSON invalido desde AE:" (sin nada detras).
+//
+// En el Mac de Sebastian funcionaba porque algo mas del entorno definia JSON
+// en el scope global de ExtendScript. En el MSI limpio no habia nada, y ahi
+// salio el fallo (2026-07-29). Definirlo aqui quita esa dependencia implicita
+// del entorno: este archivo se evalua en scope global al cargar la libreria,
+// asi que JSON queda disponible para el wrapper del panel.
+//
+// No pisa un JSON existente.
+// ---------------------------------------------------------------------------
+if (typeof JSON === "undefined") {
+  JSON = {};
+}
+if (typeof JSON.stringify !== "function") {
+  JSON.stringify = (function () {
+    var ESCAPES = {
+      '"': '\\"', "\\": "\\\\", "\b": "\\b", "\f": "\\f",
+      "\n": "\\n", "\r": "\\r", "\t": "\\t"
+    };
+
+    function quote(s) {
+      var out = '"';
+      for (var i = 0; i < s.length; i++) {
+        var c = s.charAt(i);
+        if (ESCAPES[c]) {
+          out += ESCAPES[c];
+        } else if (c < " ") {
+          // caracteres de control: \u00XX con relleno a 4 digitos
+          var hex = s.charCodeAt(i).toString(16);
+          out += "\\u" + "0000".substring(hex.length) + hex;
+        } else {
+          out += c;
+        }
+      }
+      return out + '"';
+    }
+
+    function str(value) {
+      if (value === null) return "null";
+
+      var t = typeof value;
+      if (t === "string") return quote(value);
+      if (t === "boolean") return value ? "true" : "false";
+      if (t === "number") return isFinite(value) ? String(value) : "null";
+      // undefined y function no son serializables
+      if (t === "undefined" || t === "function") return undefined;
+
+      if (value instanceof Array) {
+        var items = [];
+        for (var i = 0; i < value.length; i++) {
+          var v = str(value[i]);
+          // en un array, lo no serializable va como null para no correr indices
+          items.push(v === undefined ? "null" : v);
+        }
+        return "[" + items.join(",") + "]";
+      }
+
+      var pairs = [];
+      for (var k in value) {
+        if (Object.prototype.hasOwnProperty.call(value, k)) {
+          var pv = str(value[k]);
+          // en un objeto, la clave no serializable se omite
+          if (pv !== undefined) pairs.push(quote(k) + ":" + pv);
+        }
+      }
+      return "{" + pairs.join(",") + "}";
+    }
+
+    return function (value) {
+      var r = str(value);
+      return r === undefined ? "null" : r;
+    };
+  })();
+}
+if (typeof JSON.parse !== "function") {
+  JSON.parse = function (text) {
+    // Validacion al estilo json2 antes de evaluar: descarta todo lo que no sea
+    // JSON bien formado, para no evaluar codigo arbitrario.
+    var t = String(text);
+    var limpio = t
+      .replace(/\\["\\\/bfnrtu]/g, "@")
+      .replace(/"[^"\\\n\r]*"|true|false|null|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?/g, "]")
+      .replace(/(?:^|:|,)(?:\s*\[)+/g, "");
+    if (!/^[\],:{}\s]*$/.test(limpio)) {
+      throw new Error("JSON.parse: texto mal formado");
+    }
+    return eval("(" + t + ")");
+  };
+}
+
 var AELib = (function() {
   "use strict";
 

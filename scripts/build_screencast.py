@@ -161,5 +161,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--guion", required=True)
     a = ap.parse_args()
-    g = json.load(open(a.guion))
+    # encoding explicito: en Windows el default de open() es cp1252.
+    g = json.load(open(a.guion, encoding="utf-8"))
     construir(g, g.get("comp", "SCREENCAST"))

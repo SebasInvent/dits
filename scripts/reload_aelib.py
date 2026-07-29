@@ -19,8 +19,17 @@ from dits_client import jsx  # noqa: E402
 REPO = os.path.abspath(os.path.join(AQUI, ".."))
 FUENTE = os.path.join(REPO, "src", "mcp-server", "src", "extendscript", "after-effects", "main.jsx")
 PANEL_REPO = os.path.join(REPO, "src", "cep-panels", "after-effects", "jsx", "main.jsx")
-PANEL_VIVO = os.path.expanduser(
-    "~/Library/Application Support/Adobe/CEP/extensions/DitsMCPBridgeAE/jsx/main.jsx")
+
+def _panel_vivo():
+    """La carpeta de extensiones CEP cambia de sitio segun el sistema."""
+    if sys.platform == "win32":
+        base = os.path.join(os.environ["APPDATA"], "Adobe", "CEP", "extensions")
+    else:
+        base = os.path.expanduser("~/Library/Application Support/Adobe/CEP/extensions")
+    return os.path.join(base, "DitsMCPBridgeAE", "jsx", "main.jsx")
+
+
+PANEL_VIVO = _panel_vivo()
 
 ESPERADAS = [
     "create_composition", "add_text_layer", "add_shape_layer", "add_solid_layer",
