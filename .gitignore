@@ -44,6 +44,11 @@ scripts/dits-*.sh
 .claude-flow/
 .hive-mind/
 
+# ── Utilidades del parche de Windows ───────────────────────────────────
+# El binario de Adobe pesa 4.3 MB y el certificado autofirmado es de esta
+# maquina. Se regeneran con parche-msi/firmar_e_instalar_panel.ps1
+parche-msi/bin/
+
 # ── Sistema y entorno ──────────────────────────────────────────────────
 .DS_Store
 .env
