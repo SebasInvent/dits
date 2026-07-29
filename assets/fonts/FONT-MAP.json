@@ -1,0 +1,691 @@
+{
+  "_TRAMPA_VARIABLES": "Un PS name con guion bajo (ej. SpaceGrotesk-Light_Bold) es una INSTANCIA de fuente variable: AE la acepta sin error pero renderiza el master. Aqui se prefiere siempre la ESTATICA; lo descartado queda en instancias_variables_descartadas. Si una familia SOLO tiene nombres con guion bajo, sus pesos NO son fiables en AE: bajar estaticas del upstream.",
+  "_generado_desde": "system_profiler SPFontsDataType (verdad de terreno de macOS)",
+  "_licencia": "SIL OFL 1.1 / Apache 2.0 - uso comercial libre, ver OFL.txt por familia",
+  "_nota": "familia -> estilo -> nombre PostScript. AE textDoc.font EXIGE el PostScript name.",
+  "_uso_dits": "ae_add_text_layer({font: FONT_MAP[familia].estilos[estilo]})",
+  "familias": {
+    "Anton": {
+      "archivo": "Anton-Regular.ttf",
+      "categoria": "01-display-hook",
+      "estilos": {
+        "Regular": "Anton-Regular"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Archivo": {
+      "archivo": "Archivo-Italic[wdth,wght].ttf",
+      "categoria": "02-grotesque-cuerpo",
+      "estilos": {
+        "Black": "ArchivoRoman-Black",
+        "Black Italic": "ArchivoItalic-Black",
+        "Bold": "ArchivoRoman-Bold",
+        "Bold Italic": "ArchivoItalic-Bold",
+        "ExtraBold": "ArchivoRoman-ExtraBold",
+        "ExtraBold Italic": "ArchivoItalic-ExtraBold",
+        "ExtraLight": "ArchivoRoman-ExtraLight",
+        "ExtraLight Italic": "ArchivoItalic-ExtraLight",
+        "Italic": "ArchivoItalic-Regular",
+        "Light": "ArchivoRoman-Light",
+        "Light Italic": "ArchivoItalic-Light",
+        "Medium": "ArchivoRoman-Medium",
+        "Medium Italic": "ArchivoItalic-Medium",
+        "Regular": "ArchivoRoman-Regular",
+        "SemiBold": "Archivo-SemiBold",
+        "SemiBold Italic": "Archivo-SemiBoldItalic",
+        "Thin": "ArchivoRoman-Thin",
+        "Thin Italic": "ArchivoItalic-Thin"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Archivo Black": {
+      "archivo": "ArchivoBlack-Regular.ttf",
+      "categoria": "01-display-hook",
+      "estilos": {
+        "Regular": "ArchivoBlack-Regular"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Barlow": {
+      "archivo": "Barlow-LightItalic.ttf",
+      "categoria": "02-grotesque-cuerpo",
+      "estilos": {
+        "Black": "Barlow-Black",
+        "Black Italic": "Barlow-BlackItalic",
+        "Bold": "Barlow-Bold",
+        "Bold Italic": "Barlow-BoldItalic",
+        "ExtraBold": "Barlow-ExtraBold",
+        "ExtraBold Italic": "Barlow-ExtraBoldItalic",
+        "ExtraLight": "Barlow-ExtraLight",
+        "ExtraLight Italic": "Barlow-ExtraLightItalic",
+        "Italic": "Barlow-Italic",
+        "Light": "Barlow-Light",
+        "Light Italic": "Barlow-LightItalic",
+        "Medium": "Barlow-Medium",
+        "Medium Italic": "Barlow-MediumItalic",
+        "Regular": "Barlow-Regular",
+        "SemiBold": "Barlow-SemiBold",
+        "SemiBold Italic": "Barlow-SemiBoldItalic",
+        "Thin": "Barlow-Thin",
+        "Thin Italic": "Barlow-ThinItalic"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Barlow Condensed": {
+      "archivo": "BarlowCondensed-SemiBoldItalic.ttf",
+      "categoria": "02-grotesque-cuerpo",
+      "estilos": {
+        "Black": "BarlowCondensed-Black",
+        "Black Italic": "BarlowCondensed-BlackItalic",
+        "Bold": "BarlowCondensed-Bold",
+        "Bold Italic": "BarlowCondensed-BoldItalic",
+        "ExtraBold": "BarlowCondensed-ExtraBold",
+        "ExtraBold Italic": "BarlowCondensed-ExtraBoldItalic",
+        "ExtraLight": "BarlowCondensed-ExtraLight",
+        "ExtraLight Italic": "BarlowCondensed-ExtraLightItalic",
+        "Italic": "BarlowCondensed-Italic",
+        "Light": "BarlowCondensed-Light",
+        "Light Italic": "BarlowCondensed-LightItalic",
+        "Medium": "BarlowCondensed-Medium",
+        "Medium Italic": "BarlowCondensed-MediumItalic",
+        "Regular": "BarlowCondensed-Regular",
+        "SemiBold": "BarlowCondensed-SemiBold",
+        "SemiBold Italic": "BarlowCondensed-SemiBoldItalic",
+        "Thin": "BarlowCondensed-Thin",
+        "Thin Italic": "BarlowCondensed-ThinItalic"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Bebas Neue": {
+      "archivo": "BebasNeue-Regular.ttf",
+      "categoria": "01-display-hook",
+      "estilos": {
+        "Regular": "BebasNeue-Regular"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Big Shoulders Display": {
+      "archivo": "BigShouldersDisplay[wght].ttf",
+      "categoria": "01-display-hook",
+      "estilos": {
+        "Black": "BigShouldersDisplay-Black",
+        "Bold": "BigShouldersDisplay-Bold",
+        "ExtraBold": "BigShouldersDisplay-ExtraBold",
+        "ExtraLight": "BigShouldersDisplay-ExtraLight",
+        "Light": "BigShouldersDisplay-Light",
+        "Medium": "BigShouldersDisplay-Medium",
+        "Regular": "BigShouldersDisplay-Regular",
+        "SemiBold": "BigShouldersDisplay-SemiBold",
+        "Thin": "BigShouldersDisplay-Thin"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Bodoni Moda": {
+      "archivo": "BodoniModa-Italic[opsz,wght].ttf",
+      "categoria": "03-editorial-serif",
+      "estilos": {
+        "Black": "BodoniModa-Regular_Black",
+        "Black Italic": "BodoniModa-Italic_Black-Italic",
+        "Bold": "BodoniModa-Regular_Bold",
+        "Bold Italic": "BodoniModa-Italic_Bold-Italic",
+        "ExtraBold": "BodoniModa-Regular_ExtraBold",
+        "ExtraBold Italic": "BodoniModa-Italic_ExtraBold-Italic",
+        "Italic": "BodoniModa-Italic",
+        "Medium": "BodoniModa-Regular_Medium",
+        "Medium Italic": "BodoniModa-Italic_Medium-Italic",
+        "Regular": "BodoniModa-Regular",
+        "SemiBold": "BodoniModa-Regular_SemiBold",
+        "SemiBold Italic": "BodoniModa-Italic_SemiBold-Italic"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Bricolage Grotesque": {
+      "archivo": "BricolageGrotesque[opsz,wdth,wght].ttf",
+      "categoria": "02-grotesque-cuerpo",
+      "estilos": {
+        "96pt ExtraBold": "BricolageGrotesque-96ptExtraBold",
+        "Bold": "BricolageGrotesque-96ptExtraBold_Bold",
+        "ExtraBold": "BricolageGrotesque-96ptExtraBold_ExtraBold",
+        "ExtraLight": "BricolageGrotesque-96ptExtraBold_ExtraLight",
+        "Light": "BricolageGrotesque-96ptExtraBold_Light",
+        "Medium": "BricolageGrotesque-96ptExtraBold_Medium",
+        "Regular": "BricolageGrotesque-96ptExtraBold_Regular",
+        "SemiBold": "BricolageGrotesque-96ptExtraBold_SemiBold"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "DM Sans": {
+      "archivo": "DMSans-Italic[opsz,wght].ttf",
+      "categoria": "02-grotesque-cuerpo",
+      "estilos": {
+        "9pt Italic": "DMSans-9ptItalic",
+        "9pt Regular": "DMSans-9ptRegular",
+        "Black": "DMSans-9ptRegular_Black",
+        "Black Italic": "DMSans-9ptItalic_Black-Italic",
+        "Bold": "DMSans-9ptRegular_Bold",
+        "Bold Italic": "DMSans-9ptItalic_Bold-Italic",
+        "ExtraBold": "DMSans-9ptRegular_ExtraBold",
+        "ExtraBold Italic": "DMSans-9ptItalic_ExtraBold-Italic",
+        "ExtraLight": "DMSans-9ptRegular_ExtraLight",
+        "ExtraLight Italic": "DMSans-9ptItalic_ExtraLight-Italic",
+        "Italic": "DMSans-9ptItalic_Italic",
+        "Light": "DMSans-9ptRegular_Light",
+        "Light Italic": "DMSans-9ptItalic_Light-Italic",
+        "Medium": "DMSans-9ptRegular_Medium",
+        "Medium Italic": "DMSans-9ptItalic_Medium-Italic",
+        "Regular": "DMSans-9ptRegular_Regular",
+        "SemiBold": "DMSans-9ptRegular_SemiBold",
+        "SemiBold Italic": "DMSans-9ptItalic_SemiBold-Italic",
+        "Thin": "DMSans-9ptRegular_Thin",
+        "Thin Italic": "DMSans-9ptItalic_Thin-Italic"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "DM Serif Display": {
+      "archivo": "DMSerifDisplay-Italic.ttf",
+      "categoria": "03-editorial-serif",
+      "estilos": {
+        "Italic": "DMSerifDisplay-Italic",
+        "Regular": "DMSerifDisplay-Regular"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Familjen Grotesk": {
+      "archivo": "FamiljenGrotesk-Italic[wght].ttf",
+      "categoria": "02-grotesque-cuerpo",
+      "estilos": {
+        "Bold": "FamiljenGroteskRoman-Bold",
+        "Bold Italic": "FamiljenGroteskItalic-Bold",
+        "Italic": "FamiljenGrotesk-Italic",
+        "Medium": "FamiljenGroteskRoman-Medium",
+        "Medium Italic": "FamiljenGroteskItalic-Medium",
+        "Regular": "FamiljenGrotesk-Regular",
+        "SemiBold": "FamiljenGroteskRoman-SemiBold",
+        "SemiBold Italic": "FamiljenGroteskItalic-SemiBold"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Figtree": {
+      "archivo": "Figtree[wght].ttf",
+      "categoria": "02-grotesque-cuerpo",
+      "estilos": {
+        "Black": "Figtree-Black",
+        "Black Italic": "Figtree-BlackItalic",
+        "Bold": "Figtree-Bold",
+        "Bold Italic": "Figtree-BoldItalic",
+        "ExtraBold": "Figtree-ExtraBold",
+        "ExtraBold Italic": "Figtree-ExtraBoldItalic",
+        "Italic": "Figtree-Italic",
+        "Light": "Figtree-Light",
+        "Light Italic": "Figtree-LightItalic",
+        "Medium": "Figtree-Medium",
+        "Medium Italic": "Figtree-MediumItalic",
+        "Regular": "Figtree-Regular",
+        "SemiBold": "Figtree-SemiBold",
+        "SemiBold Italic": "Figtree-SemiBoldItalic"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Fraunces": {
+      "archivo": "Fraunces[SOFT,WONK,opsz,wght].ttf",
+      "categoria": "03-editorial-serif",
+      "estilos": {
+        "Black": "Fraunces-9ptBlack",
+        "Black Italic": "Fraunces-9ptBlackItalic",
+        "Bold": "Fraunces-Bold",
+        "Bold Italic": "Fraunces-BoldItalic",
+        "Italic": "Fraunces-Italic",
+        "Light": "Fraunces-Light",
+        "Light Italic": "Fraunces-LightItalic",
+        "Regular": "Fraunces-Regular",
+        "SemiBold": "Fraunces-SemiBold",
+        "SemiBold Italic": "Fraunces-SemiBoldItalic",
+        "Thin": "Fraunces-Thin",
+        "Thin Italic": "Fraunces-ThinItalic"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "IBM Plex Mono": {
+      "archivo": "IBMPlexMono-ExtraLight.ttf",
+      "categoria": "04-mono-datos",
+      "estilos": {
+        "Bold": "IBMPlexMono-Bold",
+        "Bold Italic": "IBMPlexMono-BoldItalic",
+        "ExtraLight": "IBMPlexMono-ExtraLight",
+        "ExtraLight Italic": "IBMPlexMono-ExtraLightItalic",
+        "Italic": "IBMPlexMono-Italic",
+        "Light": "IBMPlexMono-Light",
+        "Light Italic": "IBMPlexMono-LightItalic",
+        "Medium": "IBMPlexMono-Medium",
+        "Medium Italic": "IBMPlexMono-MediumItalic",
+        "Regular": "IBMPlexMono-Regular",
+        "SemiBold": "IBMPlexMono-SemiBold",
+        "SemiBold Italic": "IBMPlexMono-SemiBoldItalic",
+        "Thin": "IBMPlexMono-Thin",
+        "Thin Italic": "IBMPlexMono-ThinItalic"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Instrument Serif": {
+      "archivo": "InstrumentSerif-Regular.ttf",
+      "categoria": "03-editorial-serif",
+      "estilos": {
+        "Italic": "InstrumentSerif-Italic",
+        "Regular": "InstrumentSerif-Regular"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Inter": {
+      "archivo": "Inter-Italic[opsz,wght].ttf",
+      "categoria": "02-grotesque-cuerpo",
+      "estilos": {
+        "Black": "Inter-Regular_Black",
+        "Black Italic": "Inter-Italic_Black-Italic",
+        "Bold": "Inter-Regular_Bold",
+        "Bold Italic": "Inter-Italic_Bold-Italic",
+        "ExtraBold": "Inter-Regular_ExtraBold",
+        "ExtraBold Italic": "Inter-Italic_ExtraBold-Italic",
+        "ExtraLight": "Inter-Regular_ExtraLight",
+        "ExtraLight Italic": "Inter-Italic_ExtraLight-Italic",
+        "Italic": "Inter-Italic",
+        "Light": "Inter-Regular_Light",
+        "Light Italic": "Inter-Italic_Light-Italic",
+        "Medium": "Inter-Regular_Medium",
+        "Medium Italic": "Inter-Italic_Medium-Italic",
+        "Regular": "Inter-Regular",
+        "SemiBold": "Inter-Regular_SemiBold",
+        "SemiBold Italic": "Inter-Italic_SemiBold-Italic",
+        "Thin": "Inter-Regular_Thin",
+        "Thin Italic": "Inter-Italic_Thin-Italic"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "JetBrains Mono": {
+      "archivo": "JetBrainsMono[wght].ttf",
+      "categoria": "04-mono-datos",
+      "estilos": {
+        "Bold": "JetBrainsMonoRoman-Bold",
+        "Bold Italic": "JetBrainsMonoItalic-Bold",
+        "ExtraBold": "JetBrainsMonoRoman-ExtraBold",
+        "ExtraBold Italic": "JetBrainsMonoItalic-ExtraBold",
+        "ExtraLight": "JetBrainsMonoRoman-ExtraLight",
+        "ExtraLight Italic": "JetBrainsMonoItalic-ExtraLight",
+        "Italic": "JetBrainsMono-Italic",
+        "Light": "JetBrainsMonoRoman-Light",
+        "Light Italic": "JetBrainsMonoItalic-Light",
+        "Medium": "JetBrainsMonoRoman-Medium",
+        "Medium Italic": "JetBrainsMonoItalic-Medium",
+        "Regular": "JetBrainsMono-Regular",
+        "Thin": "JetBrainsMonoRoman-Thin",
+        "Thin Italic": "JetBrainsMonoItalic-Thin"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Manrope": {
+      "archivo": "Manrope[wght].ttf",
+      "categoria": "02-grotesque-cuerpo",
+      "estilos": {
+        "Bold": "Manrope-Bold",
+        "ExtraBold": "Manrope-ExtraBold",
+        "ExtraLight": "Manrope-ExtraLight",
+        "Light": "Manrope-Light",
+        "Medium": "Manrope-Medium",
+        "Regular": "Manrope-Regular",
+        "SemiBold": "Manrope-SemiBold"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Montserrat": {
+      "archivo": "Montserrat[wght].ttf",
+      "categoria": "02-grotesque-cuerpo",
+      "estilos": {
+        "Black": "Montserrat-Black",
+        "Black Italic": "Montserrat-BlackItalic",
+        "Bold": "Montserrat-Bold",
+        "Bold Italic": "Montserrat-BoldItalic",
+        "ExtraBold": "Montserrat-ExtraBold",
+        "ExtraBold Italic": "Montserrat-ExtraBoldItalic",
+        "ExtraLight": "Montserrat-ExtraLight",
+        "ExtraLight Italic": "Montserrat-ExtraLightItalic",
+        "Italic": "Montserrat-Italic",
+        "Light": "Montserrat-Light",
+        "Light Italic": "Montserrat-LightItalic",
+        "Medium": "Montserrat-Medium",
+        "Medium Italic": "Montserrat-MediumItalic",
+        "Regular": "Montserrat-Regular",
+        "SemiBold": "Montserrat-SemiBold",
+        "SemiBold Italic": "Montserrat-SemiBoldItalic",
+        "Thin": "Montserrat-Thin",
+        "Thin Italic": "Montserrat-ThinItalic"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Newsreader": {
+      "archivo": "Newsreader[opsz,wght].ttf",
+      "categoria": "03-editorial-serif",
+      "estilos": {
+        "Bold": "NewsreaderRoman-Bold",
+        "Bold Italic": "NewsreaderItalic-Bold",
+        "ExtraBold": "NewsreaderRoman-ExtraBold",
+        "ExtraBold Italic": "NewsreaderItalic-ExtraBold",
+        "ExtraLight": "NewsreaderRoman-ExtraLight",
+        "ExtraLight Italic": "NewsreaderItalic-ExtraLight",
+        "Italic": "Newsreader16pt-Italic",
+        "Light": "NewsreaderRoman-Light",
+        "Light Italic": "NewsreaderItalic-Light",
+        "Medium": "NewsreaderRoman-Medium",
+        "Medium Italic": "NewsreaderItalic-Medium",
+        "Regular": "Newsreader16pt-Regular",
+        "SemiBold": "NewsreaderRoman-SemiBold",
+        "SemiBold Italic": "NewsreaderItalic-SemiBold"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Oswald": {
+      "archivo": "Oswald[wght].ttf",
+      "categoria": "01-display-hook",
+      "estilos": {
+        "Bold": "Oswald-Regular_Bold",
+        "ExtraLight": "Oswald-Regular_ExtraLight",
+        "Light": "Oswald-Regular_Light",
+        "Medium": "Oswald-Regular_Medium",
+        "Regular": "Oswald-Regular",
+        "SemiBold": "Oswald-Regular_SemiBold"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Outfit": {
+      "archivo": "Outfit[wght].ttf",
+      "categoria": "02-grotesque-cuerpo",
+      "estilos": {
+        "Black": "Outfit-Thin_Black",
+        "Bold": "Outfit-Thin_Bold",
+        "ExtraBold": "Outfit-Thin_ExtraBold",
+        "ExtraLight": "Outfit-Thin_ExtraLight",
+        "Light": "Outfit-Thin_Light",
+        "Medium": "Outfit-Thin_Medium",
+        "Regular": "Outfit-Thin_Regular",
+        "SemiBold": "Outfit-Thin_SemiBold",
+        "Thin": "Outfit-Thin"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Playfair Display": {
+      "archivo": "PlayfairDisplay[wght].ttf",
+      "categoria": "03-editorial-serif",
+      "estilos": {
+        "Black": "PlayfairDisplayRoman-Black",
+        "Black Italic": "PlayfairDisplayItalic-Black",
+        "Bold": "PlayfairDisplayRoman-Bold",
+        "Bold Italic": "PlayfairDisplayItalic-Bold",
+        "ExtraBold": "PlayfairDisplayRoman-ExtraBold",
+        "ExtraBold Italic": "PlayfairDisplayItalic-ExtraBold",
+        "Italic": "PlayfairDisplay-Italic",
+        "Medium": "PlayfairDisplayRoman-Medium",
+        "Medium Italic": "PlayfairDisplayItalic-Medium",
+        "Regular": "PlayfairDisplay-Regular",
+        "SemiBold": "PlayfairDisplayRoman-SemiBold",
+        "SemiBold Italic": "PlayfairDisplayItalic-SemiBold"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Plus Jakarta Sans": {
+      "archivo": "PlusJakartaSans[wght].ttf",
+      "categoria": "02-grotesque-cuerpo",
+      "estilos": {
+        "Bold": "PlusJakartaSans-Regular_Bold",
+        "Bold Italic": "PlusJakartaSans-Italic_Bold-Italic",
+        "ExtraBold": "PlusJakartaSans-Regular_ExtraBold",
+        "ExtraBold Italic": "PlusJakartaSans-Italic_ExtraBold-Italic",
+        "ExtraLight": "PlusJakartaSans-Regular_ExtraLight",
+        "ExtraLight Italic": "PlusJakartaSans-Italic_ExtraLight-Italic",
+        "Italic": "PlusJakartaSans-Italic",
+        "Light": "PlusJakartaSans-Regular_Light",
+        "Light Italic": "PlusJakartaSans-Italic_Light-Italic",
+        "Medium": "PlusJakartaSans-Regular_Medium",
+        "Medium Italic": "PlusJakartaSans-Italic_Medium-Italic",
+        "Regular": "PlusJakartaSans-Regular",
+        "SemiBold": "PlusJakartaSans-Regular_SemiBold",
+        "SemiBold Italic": "PlusJakartaSans-Italic_SemiBold-Italic"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Poppins": {
+      "archivo": "Poppins-SemiBoldItalic.ttf",
+      "categoria": "02-grotesque-cuerpo",
+      "estilos": {
+        "Black": "Poppins-Black",
+        "Black Italic": "Poppins-BlackItalic",
+        "Bold": "Poppins-Bold",
+        "Bold Italic": "Poppins-BoldItalic",
+        "ExtraBold": "Poppins-ExtraBold",
+        "ExtraBold Italic": "Poppins-ExtraBoldItalic",
+        "ExtraLight": "Poppins-ExtraLight",
+        "ExtraLight Italic": "Poppins-ExtraLightItalic",
+        "Italic": "Poppins-Italic",
+        "Light": "Poppins-Light",
+        "Light Italic": "Poppins-LightItalic",
+        "Medium": "Poppins-Medium",
+        "Medium Italic": "Poppins-MediumItalic",
+        "Regular": "Poppins-Regular",
+        "SemiBold": "Poppins-SemiBold",
+        "SemiBold Italic": "Poppins-SemiBoldItalic",
+        "Thin": "Poppins-Thin",
+        "Thin Italic": "Poppins-ThinItalic"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Roboto": {
+      "archivo": "Roboto[wdth,wght].ttf",
+      "categoria": "05-base-ui",
+      "estilos": {
+        "Black": "Roboto-Black",
+        "Black Italic": "Roboto-BlackItalic",
+        "Bold": "Roboto-Bold",
+        "Bold Italic": "Roboto-BoldItalic",
+        "Condensed Black": "Roboto-CondensedBlack",
+        "Condensed Black Italic": "Roboto-CondensedBlackItalic",
+        "Condensed Bold": "Roboto-CondensedBold",
+        "Condensed Bold Italic": "Roboto-CondensedBoldItalic",
+        "Condensed ExtraBold": "Roboto-CondensedExtraBold",
+        "Condensed ExtraBold Italic": "Roboto-CondensedExtraBoldItalic",
+        "Condensed ExtraLight": "Roboto-CondensedExtraLight",
+        "Condensed ExtraLight Italic": "Roboto-CondensedExtraLightItalic",
+        "Condensed Italic": "Roboto-CondensedItalic",
+        "Condensed Light": "Roboto-CondensedLight",
+        "Condensed Light Italic": "Roboto-CondensedLightItalic",
+        "Condensed Medium": "Roboto-CondensedMedium",
+        "Condensed Medium Italic": "Roboto-CondensedMediumItalic",
+        "Condensed Regular": "Roboto-CondensedRegular",
+        "Condensed SemiBold": "Roboto-CondensedSemiBold",
+        "Condensed SemiBold Italic": "Roboto-CondensedSemiBoldItalic",
+        "Condensed Thin": "Roboto-CondensedThin",
+        "Condensed Thin Italic": "Roboto-CondensedThinItalic",
+        "ExtraBold": "Roboto-ExtraBold",
+        "ExtraBold Italic": "Roboto-ExtraBoldItalic",
+        "ExtraLight": "Roboto-ExtraLight",
+        "ExtraLight Italic": "Roboto-ExtraLightItalic",
+        "Italic": "Roboto-Italic",
+        "Light": "Roboto-Light",
+        "Light Italic": "Roboto-LightItalic",
+        "Medium": "Roboto-Medium",
+        "Medium Italic": "Roboto-MediumItalic",
+        "Regular": "Roboto-Regular",
+        "SemiBold": "Roboto-SemiBold",
+        "SemiBold Italic": "Roboto-SemiBoldItalic",
+        "Thin": "Roboto-Thin",
+        "Thin Italic": "Roboto-ThinItalic"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Roboto Condensed": {
+      "archivo": "RobotoCondensed-Italic[wght].ttf",
+      "categoria": "05-base-ui",
+      "estilos": {
+        "Black": "RobotoCondensed-Black",
+        "Black Italic": "RobotoCondensed-BlackItalic",
+        "Bold": "RobotoCondensed-Bold",
+        "Bold Italic": "RobotoCondensed-BoldItalic",
+        "ExtraBold": "RobotoCondensed-ExtraBold",
+        "ExtraBold Italic": "RobotoCondensed-ExtraBoldItalic",
+        "ExtraLight": "RobotoCondensed-ExtraLight",
+        "ExtraLight Italic": "RobotoCondensed-ExtraLightItalic",
+        "Italic": "RobotoCondensed-Italic",
+        "Light": "RobotoCondensed-Light",
+        "Light Italic": "RobotoCondensed-LightItalic",
+        "Medium": "RobotoCondensed-Medium",
+        "Medium Italic": "RobotoCondensed-MediumItalic",
+        "Regular": "RobotoCondensed-Regular",
+        "SemiBold": "RobotoCondensed-SemiBold",
+        "SemiBold Italic": "RobotoCondensed-SemiBoldItalic",
+        "Thin": "RobotoCondensed-Thin",
+        "Thin Italic": "RobotoCondensed-ThinItalic"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Roboto Mono": {
+      "archivo": "RobotoMono-Italic[wght].ttf",
+      "categoria": "04-mono-datos",
+      "estilos": {
+        "Bold": "RobotoMono-Bold",
+        "Bold Italic": "RobotoMono-BoldItalic",
+        "ExtraLight": "RobotoMono-ExtraLight",
+        "ExtraLight Italic": "RobotoMono-ExtraLightItalic",
+        "Italic": "RobotoMono-Italic",
+        "Light": "RobotoMono-Light",
+        "Light Italic": "RobotoMono-LightItalic",
+        "Medium": "RobotoMono-Medium",
+        "Medium Italic": "RobotoMono-MediumItalic",
+        "Regular": "RobotoMono-Regular",
+        "SemiBold": "RobotoMono-SemiBold",
+        "SemiBold Italic": "RobotoMono-SemiBoldItalic",
+        "Thin": "RobotoMono-Thin",
+        "Thin Italic": "RobotoMono-ThinItalic"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Schibsted Grotesk": {
+      "archivo": "SchibstedGrotesk[wght].ttf",
+      "categoria": "02-grotesque-cuerpo",
+      "estilos": {
+        "Black": "SchibstedGrotesk-Regular_Black",
+        "Black Italic": "SchibstedGrotesk-Italic_Black-Italic",
+        "Bold": "SchibstedGrotesk-Regular_Bold",
+        "Bold Italic": "SchibstedGrotesk-Italic_Bold-Italic",
+        "ExtraBold": "SchibstedGrotesk-Regular_ExtraBold",
+        "ExtraBold Italic": "SchibstedGrotesk-Italic_ExtraBold-Italic",
+        "Italic": "SchibstedGrotesk-Italic",
+        "Medium": "SchibstedGrotesk-Regular_Medium",
+        "Medium Italic": "SchibstedGrotesk-Italic_Medium-Italic",
+        "Regular": "SchibstedGrotesk-Regular",
+        "SemiBold": "SchibstedGrotesk-Regular_SemiBold",
+        "SemiBold Italic": "SchibstedGrotesk-Italic_SemiBold-Italic"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Sora": {
+      "archivo": "Sora[wght].ttf",
+      "categoria": "02-grotesque-cuerpo",
+      "estilos": {
+        "Bold": "Sora-Regular_Bold",
+        "ExtraBold": "Sora-Regular_ExtraBold",
+        "ExtraLight": "Sora-Regular_ExtraLight",
+        "Light": "Sora-Regular_Light",
+        "Regular": "Sora-Regular",
+        "SemiBold": "Sora-Regular_SemiBold",
+        "Thin": "Sora-Regular_Thin"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Space Grotesk": {
+      "archivo": "SpaceGrotesk-Regular.ttf",
+      "categoria": "02-grotesque-cuerpo",
+      "estilos": {
+        "Bold": "SpaceGrotesk-Bold",
+        "Light": "SpaceGrotesk-Light",
+        "Medium": "SpaceGrotesk-Medium",
+        "Regular": "SpaceGrotesk-Regular"
+      },
+      "instancias_variables_descartadas": {
+        "Bold": "SpaceGrotesk-Light_Bold",
+        "Medium": "SpaceGrotesk-Light_Medium",
+        "Regular": "SpaceGrotesk-Light_Regular"
+      }
+    },
+    "Space Mono": {
+      "archivo": "SpaceMono-BoldItalic.ttf",
+      "categoria": "04-mono-datos",
+      "estilos": {
+        "Bold": "SpaceMono-Bold",
+        "Bold Italic": "SpaceMono-BoldItalic",
+        "Italic": "SpaceMono-Italic",
+        "Regular": "SpaceMono-Regular"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Syne": {
+      "archivo": "Syne[wght].ttf",
+      "categoria": "01-display-hook",
+      "estilos": {
+        "Bold": "Syne-Bold",
+        "ExtraBold": "Syne-ExtraBold",
+        "Medium": "Syne-Medium",
+        "Regular": "Syne-Regular",
+        "SemiBold": "Syne-SemiBold"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Teko": {
+      "archivo": "Teko[wght].ttf",
+      "categoria": "01-display-hook",
+      "estilos": {
+        "Bold": "Teko-Light_Bold",
+        "Light": "Teko-Light",
+        "Medium": "Teko-Light_Medium",
+        "Regular": "Teko-Light_Regular",
+        "SemiBold": "Teko-Light_SemiBold"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Unbounded": {
+      "archivo": "Unbounded[wght].ttf",
+      "categoria": "01-display-hook",
+      "estilos": {
+        "Black": "Unbounded-Regular_Black",
+        "Bold": "Unbounded-Regular_Bold",
+        "ExtraBold": "Unbounded-Regular_ExtraBold",
+        "ExtraLight": "Unbounded-Regular_ExtraLight",
+        "Light": "Unbounded-Regular_Light",
+        "Medium": "Unbounded-Regular_Medium",
+        "Regular": "Unbounded-Regular",
+        "SemiBold": "Unbounded-Regular_SemiBold"
+      },
+      "instancias_variables_descartadas": {}
+    },
+    "Work Sans": {
+      "archivo": "WorkSans[wght].ttf",
+      "categoria": "02-grotesque-cuerpo",
+      "estilos": {
+        "Black": "WorkSansRoman-Black",
+        "Black Italic": "WorkSansItalic-Black",
+        "Bold": "WorkSansRoman-Bold",
+        "Bold Italic": "WorkSansItalic-Bold",
+        "ExtraBold": "WorkSansRoman-ExtraBold",
+        "ExtraBold Italic": "WorkSansItalic-ExtraBold",
+        "ExtraLight": "WorkSansRoman-ExtraLight",
+        "ExtraLight Italic": "WorkSansItalic-ExtraLight",
+        "Italic": "WorkSans-Italic",
+        "Light": "WorkSansRoman-Light",
+        "Light Italic": "WorkSansItalic-Light",
+        "Medium": "WorkSansRoman-Medium",
+        "Medium Italic": "WorkSansItalic-Medium",
+        "Regular": "WorkSans-Regular",
+        "SemiBold": "WorkSansRoman-SemiBold",
+        "SemiBold Italic": "WorkSansItalic-SemiBold",
+        "Thin": "WorkSansRoman-Thin",
+        "Thin Italic": "WorkSansItalic-Thin"
+      },
+      "instancias_variables_descartadas": {}
+    }
+  }
+}

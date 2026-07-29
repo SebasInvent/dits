@@ -1,0 +1,32 @@
+{
+  "_titulo": "S01 MAR y VIE — reels on-camera (SLOTS LIBRES)",
+  "_como_usar": "Deja tu grabacion en media/grabaciones/ con el nombre exacto y corre el build. El resto ya esta escrito.",
+  "carril": "A-performance",
+  "musica": "media/musica/mk_130.mp3",
+  "outdir": "media/render/reels-s01",
+  "_slots": [
+    {
+      "dia": "MARTES",
+      "archivo": "media/grabaciones/S01-MAR-deploy-viernes.mov",
+      "titulo": "El deploy del viernes",
+      "pilar": "El chiste interno",
+      "estado": "PENDIENTE DE GRABACION",
+      "cierre": {
+        "marca": "INVENT",
+        "tagline": "DEPLOY AUTOMATIZADO · NO POR MODA"
+      }
+    },
+    {
+      "dia": "VIERNES",
+      "archivo": "media/grabaciones/S01-VIE-tres-de-la-manana.mov",
+      "titulo": "Lo que se rompe a las 3 a.m.",
+      "pilar": "El miedo que no dices",
+      "estado": "PENDIENTE DE GRABACION",
+      "cierre": {
+        "marca": "INVENT",
+        "tagline": "SIMULAMOS EL PICO ANTES"
+      }
+    }
+  ],
+  "_nota_montaje": "El on-camera va a pantalla completa SIN scrim (la cara manda). Solo el cierre lleva lockup de marca 3.2s. Subtitulos quemados: pendiente de implementar transcripcion."
+}

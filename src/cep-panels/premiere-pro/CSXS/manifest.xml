@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionManifest Version="9.0" ExtensionBundleId="com.invent.dits.pr.bridge" ExtensionBundleVersion="0.1.0" ExtensionBundleName="Dits MCP Bridge PR">
+  <ExtensionList>
+    <Extension Id="com.invent.dits.pr.bridge" Version="0.1.0" />
+  </ExtensionList>
+  <ExecutionEnvironment>
+    <HostList>
+      <Host Name="PPRO" Version="14.0" />
+    </HostList>
+    <LocaleList>
+      <Locale Code="All" />
+    </LocaleList>
+    <RequiredRuntimeList>
+      <RequiredRuntime Name="CSXS" Version="9.0" />
+    </RequiredRuntimeList>
+  </ExecutionEnvironment>
+  <DispatchInfoList>
+    <DispatchInfo>
+      <Resources>
+        <MainPath>./index.html</MainPath>
+        <ScriptPath>./js/main.js</ScriptPath>
+        <CEFCommandLine>
+          <Parameter>--enable-nodejs</Parameter>
+        </CEFCommandLine>
+      </Resources>
+      <Lifecycle>
+        <AutoVisible>true</AutoVisible>
+        <StartOn>
+          <Event>applicationActivate</Event>
+        </StartOn>
+      </Lifecycle>
+      <UI>
+        <Type>Panel</Type>
+        <Menu>Dits MCP Bridge</Menu>
+        <Geometry>
+          <Size>
+            <Width>360</Width>
+            <Height>500</Height>
+          </Size>
+          <MinSize>
+            <Width>320</Width>
+            <Height>400</Height>
+          </MinSize>
+        </Geometry>
+        <Icons>
+          <Icon Type="Normal">./assets/icon.png</Icon>
+          <Icon Type="DarkNormal">./assets/icon.png</Icon>
+        </Icons>
+      </UI>
+    </DispatchInfo>
+  </DispatchInfoList>
+</ExtensionManifest>

@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+r"""Recarga AELib dentro de After Effects SIN reiniciar la app.
+
+El panel CEP copia el jsx al instalarse, asi que editar el repo no basta:
+hay que sincronizar el archivo y volver a evaluarlo en el motor de AE.
+
+Truco: dits_run_extendscript envuelve el script en una funcion, asi que un
+`eval(src)` normal dejaria AELib como variable LOCAL y se perderia al salir.
+Por eso se anexa `$.global.AELib = AELib;` al source antes de evaluarlo.
+"""
+import os
+import shutil
+import sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+from dits_client import jsx  # noqa: E402
+
+REPO = os.path.abspath(os.path.join(AQUI, ".."))
+FUENTE = os.path.join(REPO, "src", "mcp-server", "src", "extendscript", "after-effects", "main.jsx")
+PANEL_REPO = os.path.join(REPO, "src", "cep-panels", "after-effects", "jsx", "main.jsx")
+PANEL_VIVO = os.path.expanduser(
+    "~/Library/Application Support/Adobe/CEP/extensions/DitsMCPBridgeAE/jsx/main.jsx")
+
+ESPERADAS = [
+    "create_composition", "add_text_layer", "add_shape_layer", "add_solid_layer",
+    "import_footage", "export_frame", "render_comp", "add_audio_layer",
+    "set_audio_level", "add_scrim", "set_comp_duration", "set_layer_timing",
+    # Metodologia viral (2026-07-26)
+    "add_mask", "punch_zoom", "add_captions", "audit_timeline",
+]
+
+RELOAD = """
+var f = new File(%s);
+if (!f.exists) throw new Error("jsx no encontrado: " + f.fsName);
+f.encoding = "UTF-8";
+f.open("r");
+var src = f.read();
+f.close();
+eval(src + "\\n$.global.AELib = AELib;");
+var faltan = [];
+var need = %s;
+for (var i = 0; i < need.length; i++) {
+  if (typeof $.global.AELib[need[i]] !== "function") faltan.push(need[i]);
+}
+"recargada|" + need.length + "|" + (faltan.length ? faltan.join(",") : "-");
+"""
+
+
+def main():
+    for destino in (PANEL_REPO, PANEL_VIVO):
+        os.makedirs(os.path.dirname(destino), exist_ok=True)
+        shutil.copyfile(FUENTE, destino)
+    print(f"jsx sincronizado ({os.path.getsize(FUENTE)} bytes)")
+
+    script = RELOAD % (
+        '"' + PANEL_VIVO.replace("\\", "/") + '"',
+        "[" + ",".join('"%s"' % f for f in ESPERADAS) + "]",
+    )
+    estado, total, faltan = jsx(script).split("|")
+    print(f"AELib {estado} — {total} funciones verificadas")
+    print("faltan:", faltan)
+    return 0 if faltan == "-" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,28 @@
+{
+  "id": "com.invent.dits.pr.uxp.transcripts",
+  "name": "Dits Transcript Bridge",
+  "version": "0.1.0",
+  "description": "UXP Panel for Premiere Pro Speech-to-Text transcript operations",
+  "host": {
+    "app": "PPRO",
+    "minVersion": "25.6"
+  },
+  "main": "index.html",
+  "requiredPermissions": {
+    "localFileAccess": "write",
+    "networkAccess": "remote"
+  },
+  "uiEntryPoints": [
+    {
+      "type": "panel",
+      "label": "Dits Transcript Bridge",
+      "panelId": "dits-transcript-bridge",
+      "shortTitle": "Dits Transcript",
+      "minWidth": 360,
+      "minHeight": 500
+    }
+  ],
+  "icons": [
+    { "path": "assets/icon.png", "width": 24, "height": 24 }
+  ]
+}

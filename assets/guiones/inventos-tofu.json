@@ -1,0 +1,108 @@
+{
+  "_titulo": "InventOS — TOFU narrativa madre — 15s",
+  "_narrativa": "Problema real de LATAM -> lo inventamos -> es gratis. Sin promesas de resultados.",
+  "carril": "A-performance",
+  "musica": "media/musica/mk_132.mp3",
+  "outdir": "media/render/reel-inventos",
+  "planos": [
+    {
+      "clip": "media/broll/mk_25575.mp4",
+      "src": 1,
+      "dur": 2.0,
+      "txt": "MONTASTE\nTU SERVIDOR",
+      "size": 115,
+      "y": 860,
+      "_fase": "problema"
+    },
+    {
+      "clip": "media/broll/mk_242.mp4",
+      "src": 2,
+      "dur": 1.8,
+      "txt": "Y QUEDO ABIERTO",
+      "size": 110,
+      "y": 860,
+      "_fase": "problema"
+    },
+    {
+      "clip": "media/broll/mk_1730.mp4",
+      "src": 4,
+      "dur": 1.8,
+      "txt": "SIN HTTPS\nNI LLAVE",
+      "size": 120,
+      "y": 860,
+      "_fase": "problema"
+    },
+    {
+      "clip": "media/broll/mk_1781.mp4",
+      "src": 3,
+      "dur": 2.0,
+      "txt": "ASI QUE LO\nINVENTAMOS",
+      "size": 115,
+      "y": 860,
+      "_fase": "solucion"
+    },
+    {
+      "_nota": "El producto habla solo: captura real, scrim 0 y SIN texto encima.",
+      "clip": "media/ui/card_hero.png",
+      "dur": 2.2,
+      "scrim": 0,
+      "_fase": "producto",
+      "txt": "UN COMANDO",
+      "size": 110,
+      "y": 700
+    },
+    {
+      "_nota": "Zoom al terminal: es el elemento protagonista de InventOS.",
+      "clip": "media/ui/card_terminal.png",
+      "dur": 2.0,
+      "scrim": 0,
+      "_fase": "producto",
+      "txt": "TODO BAJO LLAVE",
+      "size": 100,
+      "y": 700
+    },
+    {
+      "clip": "media/broll/mk_1730.mp4",
+      "src": 14,
+      "dur": 3.2,
+      "_fase": "cta",
+      "elementos": [
+        {
+          "tipo": "texto",
+          "txt": "INVENT OS",
+          "size": 130,
+          "y": 780,
+          "font": "display",
+          "color": "texto"
+        },
+        {
+          "tipo": "regla",
+          "y": 862,
+          "w": 140,
+          "h": 3,
+          "color": "acento"
+        },
+        {
+          "tipo": "texto",
+          "txt": "GRATIS · OPEN SOURCE",
+          "size": 26,
+          "y": 926,
+          "font": "datos",
+          "color": "acento",
+          "tracking": 380
+        },
+        {
+          "tipo": "texto",
+          "txt": "@inventagencyco",
+          "size": 32,
+          "y": 1085,
+          "font": "datos",
+          "color": "texto",
+          "tracking": 120
+        }
+      ],
+      "scrim": 48
+    }
+  ],
+  "_nota": "Reel TOFU de la narrativa madre. Rutas de la sesion de prueba: cambiar por material propio. Patron clave: los planos de PRODUCTO usan capturas compuestas como CARD sobre fondo de marca (scrim 0) con el texto arriba."
+}

@@ -1,0 +1,695 @@
+{
+  "_version": "2.0",
+  "_creado": "2026-07-25",
+  "_que_es": "La capa de criterio de Invent codificada para que DITS la ejecute. La fontaneria (MCP+bridge) ya no es el diferenciador: los repos OSS tambien la tienen. Esto si lo es.",
+  "_regla_de_oro": "DITS no es un ejecutor de comandos, es un editor con ojos. Ninguna toma se da por buena sin pasar por el loop de percepcion.",
+  "_fuentes": "Los nombres PostScript salen de assets/fonts/FONT-MAP.json, verificados contra macOS. AE textDoc.font EXIGE PostScript, NO el nombre de familia.",
+  "_ORDEN_IDENTIDAD": {
+    "regla": "LA IDENTIDAD NO SE RE-INVENTA. Orden permanente de Sebastian, 2026-07-25: 'No podemos modificar la identidad cada fin de semana.'",
+    "como_funciona": "Los CARRILES definen ritmo, densidad y estructura. La MARCA define tipografia y color. Nunca al reves.",
+    "antes_de_producir": [
+      "1. Identificar de que MARCA es la pieza.",
+      "2. Leer sus tokens en la seccion 'marcas' de este archivo.",
+      "3. Verificar contra el sitio en vivo (CSS: @font-face, --font-*, --bg, --fg). El sitio manda.",
+      "4. Si el sitio diverge de los tokens: REPORTAR y actualizar, NO elegir por cuenta propia.",
+      "5. PROHIBIDO introducir una tipografia o color que no este en los tokens de la marca."
+    ],
+    "excepcion_unica": "Cliente NUEVO sin identidad definida -> ahi si aplica 'Metodologia - Direccion de Arte Web por Nicho' (research de referentes + 3 direcciones de arte). NUNCA para marcas propias ya definidas.",
+    "fuente_de_verdad": "vault: Sistemas/Identidad de Marca — Tickean Encore InventOS.md"
+  },
+  "marcas": {
+    "invent": {
+      "_sitio": "inventagency.co",
+      "_verificado": "2026-07-25 contra el CSS en vivo",
+      "_nota": "Dits no tiene marca propia: usa esta identidad madre.",
+      "tipografia": {
+        "_familia_unica": "Space Grotesk. El sitio NO usa ninguna otra familia.",
+        "_USAR_ESTATICAS": "Los PS names de abajo son los TTF ESTATICOS (upstream floriankarsten/space-grotesk). NO usar las instancias del variable (SpaceGrotesk-Light_Bold): AE las acepta sin error pero renderiza el master Light. Ver operacion_dits.trampa_fuentes_variables.",
+        "display": {
+          "familia": "Space Grotesk",
+          "postscript": "SpaceGrotesk-Bold",
+          "peso": 700
+        },
+        "cuerpo": {
+          "familia": "Space Grotesk",
+          "postscript": "SpaceGrotesk-Medium",
+          "peso": 500
+        },
+        "cuerpo_regular": {
+          "familia": "Space Grotesk",
+          "postscript": "SpaceGrotesk-Regular",
+          "peso": 400
+        },
+        "light": {
+          "familia": "Space Grotesk",
+          "postscript": "SpaceGrotesk-Light",
+          "peso": 300
+        },
+        "datos": {
+          "familia": "Menlo",
+          "postscript": "Menlo-Regular"
+        },
+        "datos_bold": {
+          "familia": "Menlo",
+          "postscript": "Menlo-Bold"
+        }
+      },
+      "paleta": {
+        "fondo": "#0A0A0A",
+        "texto": "#E9E8E4",
+        "texto_dim": "#908F8D",
+        "texto_faint": "#4A4A48",
+        "acento": "#00D4FF",
+        "acento_oscuro": "#0077AA",
+        "secundario_morado": "#8B5CF6",
+        "secundario_verde": "#10B981"
+      }
+    },
+    "inventos": {
+      "_sitio": "os.inventagency.co",
+      "_verificado": "2026-07-13 (segun nota del vault) — RE-VERIFICAR antes de producir",
+      "_ojo": "TEMA CLARO, no oscuro.",
+      "tipografia": {
+        "display": "Inter Bold",
+        "mono": "Menlo"
+      },
+      "paleta": {
+        "fondo": "#EDF1F3",
+        "texto": "#0C1519",
+        "acento": "#0691B4",
+        "cyan": "#22D3EE",
+        "verde": "#34D399"
+      }
+    },
+    "_nota_publico": "Version publica: solo las marcas propias de Invent. La identidad de clientes vive en el repo privado de cada proyecto."
+  },
+  "lienzo": {
+    "vertical": {
+      "w": 1080,
+      "h": 1920,
+      "fps": 30,
+      "uso": "Reels, TikTok, Shorts, Stories"
+    },
+    "cuadrado": {
+      "w": 1080,
+      "h": 1080,
+      "fps": 30,
+      "uso": "Feed IG, carrusel"
+    },
+    "horizontal": {
+      "w": 1920,
+      "h": 1080,
+      "fps": 30,
+      "uso": "YouTube, web, pitch"
+    },
+    "safe_areas_vertical": {
+      "_nota": "Zonas que la UI de la plataforma tapa. Nada critico aqui. Medido en px sobre 1080x1920.",
+      "_fuente": "Playbook Contenido del vault (2026-07-14), validado en cuenta propia.",
+      "top": 220,
+      "bottom": 400,
+      "lados": 72,
+      "columna_derecha_reel": 130,
+      "_CORREGIDO_2026-07-26": "Faltaba la COLUMNA DERECHA de botones del reel (like/comentar/compartir/guardar): ~130px. Un texto centrado no la toca, pero cualquier elemento alineado a la derecha si.",
+      "zona_util": {
+        "y_min": 220,
+        "y_max": 1520,
+        "x_min": 72,
+        "x_max": 950
+      },
+      "zona_util_story": {
+        "y_min": 180,
+        "y_max": 1770,
+        "x_min": 72,
+        "x_max": 1008
+      },
+      "centro_optico": {
+        "x": 540,
+        "y": 830
+      }
+    }
+  },
+  "carriles": {
+    "A-performance": {
+      "_cuando": "Ads, Tickean, Encore, Pitchbull, lanzamientos, todo lo que se mide en CTR y retencion.",
+      "_referentes": "Heras, Cubria, Hormozi. Densidad alta, contraste maximo, cero respiro.",
+      "_principio": "Detener el scroll. La claridad le gana a la elegancia.",
+      "tipografia": {
+        "_IDENTIDAD": "La familia y los colores SIEMPRE salen de marcas[<marca de la pieza>]. Este carril solo define ESCALA, TRACKING y DENSIDAD.",
+        "roles": {
+          "display": "marca.tipografia.display",
+          "cuerpo": "marca.tipografia.cuerpo",
+          "datos": "marca.tipografia.datos"
+        },
+        "escala_px_1080x1920": {
+          "hook": 150,
+          "titulo": 110,
+          "cuerpo": 64,
+          "caption": 56,
+          "dato_gigante": 220,
+          "pie": 40
+        },
+        "tracking": {
+          "hook": -20,
+          "titulo": -15,
+          "cuerpo": 0,
+          "caption": 0
+        },
+        "leading_ratio": {
+          "hook": 0.9,
+          "titulo": 0.95,
+          "cuerpo": 1.25
+        },
+        "stroke_px": 3,
+        "sombra": {
+          "offset": 4,
+          "opacidad": 45,
+          "color": "#000000"
+        },
+        "max_palabras_en_pantalla": 7
+      },
+      "paleta": {
+        "_IDENTIDAD": "Colores de marcas[<marca>].paleta. PROHIBIDO inventar. Rojo alerta / verde exito solo si la marca los tiene.",
+        "uso": {
+          "fondo": "marca.paleta.fondo",
+          "texto": "marca.paleta.texto",
+          "enfasis": "marca.paleta.acento"
+        },
+        "_regla": "Maximo 3 colores simultaneos en pantalla + neutros. El enfasis lo carga el ACENTO DE LA MARCA, no un rojo generico."
+      },
+      "ritmo": {
+        "corte_min_s": 1.0,
+        "corte_max_s": 2.0,
+        "pattern_interrupt_cada_s": 3.5,
+        "hook_ventana_s": 3.0,
+        "_regla": "Si un plano pasa de 2s sin cambio de escala, encuadre o texto, esta muerto."
+      },
+      "movimiento": {
+        "entrada_texto": {
+          "tipo": "scale+overshoot",
+          "duracion_s": 0.35,
+          "desde": 60,
+          "hasta": 100
+        },
+        "expresion_overshoot_ae": "amp=.12; freq=3.0; decay=6.0; n=0; if(numKeys>0){n=nearestKey(time).index; if(key(n).time>time){n--;}} if(n>0){t=time-key(n).time; v=velocityAtTime(key(n).time-thisComp.frameDuration/10); value+v*amp*Math.sin(freq*t*2*Math.PI)/Math.exp(decay*t);}else{value}",
+        "expresion_shake_hook_ae": "seedRandom(3,true); wiggle(14,9)",
+        "punch_zoom": {
+          "de": 112,
+          "a": 100,
+          "duracion_s": 0.25
+        },
+        "_regla": "Nada entra lineal. Todo tiene inercia o no existe."
+      },
+      "grading": {
+        "preset_lumetri": "high_contrast",
+        "exposicion": 0.15,
+        "contraste": 22,
+        "saturacion": 118,
+        "sombras": -12,
+        "altas": 8,
+        "temperatura": 4
+      },
+      "audio": {
+        "musica_bpm_min": 128,
+        "voz_db": -6,
+        "musica_bajo_voz_db": -20,
+        "sfx_por_fase": {
+          "hook": "assets/sfx/03-impacto-hook",
+          "transicion": "assets/sfx/01-transicion-whoosh",
+          "texto_aparece": "assets/sfx/04-ui-pop-texto",
+          "proof": "assets/sfx/05-proof-ding",
+          "tension": "assets/sfx/07-riser-tension",
+          "cambio_tema": "assets/sfx/06-glitch-digital"
+        }
+      },
+      "estructura_fases": [
+        {
+          "fase": "hook",
+          "de_s": 0,
+          "a_s": 3,
+          "objetivo": "detener scroll",
+          "obligatorio": [
+            "movimiento en los primeros 10 frames",
+            "texto >=35% de ancho util",
+            "sfx de impacto en frame 1"
+          ]
+        },
+        {
+          "fase": "problema",
+          "de_s": 3,
+          "a_s": 10,
+          "objetivo": "amplificar dolor",
+          "obligatorio": [
+            "b-roll de apoyo",
+            "cortes <=1.5s",
+            "musica building"
+          ]
+        },
+        {
+          "fase": "proof",
+          "de_s": 10,
+          "a_s": 20,
+          "objetivo": "demostrar",
+          "obligatorio": [
+            "cifra grande en mono",
+            "social proof",
+            "ding por cada prueba"
+          ]
+        },
+        {
+          "fase": "oferta",
+          "de_s": 20,
+          "a_s": 25,
+          "objetivo": "solucion obvia",
+          "obligatorio": [
+            "bajar ritmo",
+            "colores de marca",
+            "sin distraccion"
+          ]
+        },
+        {
+          "fase": "cta",
+          "de_s": 25,
+          "a_s": 30,
+          "objetivo": "una accion",
+          "obligatorio": [
+            "instruccion literal",
+            "indicador visual",
+            "loop de audio que resuelve"
+          ]
+        }
+      ]
+    },
+    "B-signature": {
+      "_cuando": "Marca Invent, pitches high-ticket, clientes premium, portfolio, Awwwards-adjacent.",
+      "_referentes": "Buck, ManvsMachine, Ordinary Folk, Territory. Restraint, craft, silencio como recurso.",
+      "_principio": "La contencion es el lujo. Si dudas, quita.",
+      "tipografia": {
+        "_IDENTIDAD": "La familia SIEMPRE sale de marcas[<marca de la pieza>]. Este carril solo define ESCALA, TRACKING y DENSIDAD.",
+        "_CORREGIDO_2026-07-25": "La v1 de este carril fijaba Archivo Black + Schibsted Grotesk + Instrument Serif por criterio propio. Violaba la ORDEN de identidad. Para piezas de Invent la familia es Space Grotesk.",
+        "roles": {
+          "display": "marca.tipografia.display",
+          "cuerpo": "marca.tipografia.cuerpo",
+          "datos": "marca.tipografia.datos"
+        },
+        "escala_px_1080x1920": {
+          "hook": 96,
+          "titulo": 76,
+          "cuerpo": 46,
+          "caption": 42,
+          "dato_gigante": 160,
+          "pie": 28
+        },
+        "tracking": {
+          "hook": -32,
+          "titulo": -24,
+          "cuerpo": -6,
+          "caption": 0,
+          "kicker": 420
+        },
+        "leading_ratio": {
+          "hook": 1.02,
+          "titulo": 1.08,
+          "cuerpo": 1.45
+        },
+        "stroke_px": 0,
+        "sombra": null,
+        "max_palabras_en_pantalla": 5
+      },
+      "paleta": {
+        "_IDENTIDAD": "Colores de marcas[<marca>].paleta. PROHIBIDO inventar neutros: usar texto_dim / texto_faint de la marca.",
+        "uso": {
+          "fondo": "marca.paleta.fondo",
+          "texto": "marca.paleta.texto",
+          "secundario": "marca.paleta.texto_dim",
+          "linea": "marca.paleta.texto_faint",
+          "acento": "marca.paleta.acento"
+        },
+        "_regla": "UN acento, el de la marca. El resto es neutro. El color se gana, no se reparte."
+      },
+      "ritmo": {
+        "corte_min_s": 2.5,
+        "corte_max_s": 4.5,
+        "pattern_interrupt_cada_s": null,
+        "hook_ventana_s": 4.0,
+        "_regla": "El plano dura lo que la idea necesita. El silencio visual es contenido."
+      },
+      "movimiento": {
+        "entrada_texto": {
+          "tipo": "mask-reveal+drift",
+          "duracion_s": 0.9,
+          "desde": 100,
+          "hasta": 100
+        },
+        "easing": {
+          "tipo": "cubic-bezier",
+          "valores": [
+            0.16,
+            1,
+            0.3,
+            1
+          ],
+          "nombre": "expo-out"
+        },
+        "expresion_drift_ae": "amp=6; spd=0.25; [value[0]+amp*Math.sin(time*spd*2*Math.PI), value[1]+amp*0.6*Math.cos(time*spd*1.4*2*Math.PI)]",
+        "expresion_inercia_suave_ae": "n=0; if(numKeys>0){n=nearestKey(time).index; if(key(n).time>time){n--;}} if(n>0){t=time-key(n).time; v=velocityAtTime(key(n).time-thisComp.frameDuration/10); value+v*0.05*Math.exp(-4.5*t);}else{value}",
+        "motion_blur": true,
+        "_regla": "Movimiento con fisica. Si se nota el keyframe, esta mal."
+      },
+      "grading": {
+        "preset_lumetri": "cinematic",
+        "exposicion": -0.05,
+        "contraste": 8,
+        "saturacion": 92,
+        "sombras": 6,
+        "altas": -10,
+        "temperatura": -8,
+        "craft": {
+          "grain": 0.35,
+          "halation": 0.2,
+          "vineta": 0.15
+        }
+      },
+      "audio": {
+        "musica_bpm_min": 80,
+        "voz_db": -8,
+        "musica_bajo_voz_db": -24,
+        "sfx_por_fase": {
+          "transicion": "assets/sfx/02-transicion-general",
+          "texto_aparece": "assets/sfx/04-ui-pop-texto",
+          "ambiente": "assets/sfx/07-riser-tension"
+        },
+        "_regla": "SFX solo donde suma sentido. El exceso de whoosh delata al aficionado."
+      },
+      "estructura_fases": [
+        {
+          "fase": "apertura",
+          "de_s": 0,
+          "a_s": 4,
+          "objetivo": "establecer tono y mundo",
+          "obligatorio": [
+            "un solo foco",
+            "tipografia como imagen",
+            "sin locucion en los primeros 1.5s"
+          ]
+        },
+        {
+          "fase": "desarrollo",
+          "de_s": 4,
+          "a_s": 18,
+          "objetivo": "construir la idea",
+          "obligatorio": [
+            "ritmo que respira",
+            "transiciones motivadas",
+            "una idea por plano"
+          ]
+        },
+        {
+          "fase": "clímax",
+          "de_s": 18,
+          "a_s": 26,
+          "objetivo": "el momento que se recuerda",
+          "obligatorio": [
+            "el mejor plano vive aqui",
+            "audio y visual coinciden"
+          ]
+        },
+        {
+          "fase": "cierre",
+          "de_s": 26,
+          "a_s": 32,
+          "objetivo": "firma",
+          "obligatorio": [
+            "logo con aire",
+            "sin urgencia",
+            "ultimo frame sostenible como poster"
+          ]
+        }
+      ]
+    }
+  },
+  "tratamiento_de_fondo": {
+    "_por_que": "Regla que FALTABA y que el loop descubrio el 2026-07-25. Los presets funcionaban sobre color plano y se caian sobre footage real: 'TU CONTENIDO NO VENDE' apenas se leia y el pie era literalmente invisible sobre el lateral blanco de un tren.",
+    "_regla": "Texto sobre footage SIEMPRE lleva scrim. Sin excepcion. El footage no se controla; el scrim si.",
+    "scrim": {
+      "que_es": "Solid negro a pantalla completa, JUSTO ENCIMA del footage y DEBAJO de todo el texto.",
+      "opacidad_carril_A": 48,
+      "opacidad_carril_B": 35,
+      "_ajuste": "Valores de partida para un plano suelto. En un reel usar SIEMPRE el adaptativo de abajo.",
+      "ADAPTATIVO_POR_PLANO": {
+        "_por_que": "Un scrim fijo no puede servir a la vez a un nocturno y a una calle a mediodia. Medido 2026-07-25: con 48% fijo, los planos de brillo 16-18 (ciudad de noche) perdian TODAS las luces y quedaban en negro, mientras los de brillo ~106 seguian comiendose el texto.",
+        "formula": "opacidad = clamp(round(8 + brillo_medio * 0.32), 10, 58), con brillo_medio 0..255 del frame central del plano",
+        "medicion": "ffmpeg -ss <t> -i <clip> -frames:v 1 -vf scale=64:36,format=gray -f rawvideo -  ->  media de los bytes",
+        "ejemplos_reales": "brillo 15.6 -> 13% · 44 -> 22% · 54 -> 25% · 106 -> 42%",
+        "implementado_en": "scripts/build_reel.py (scrim_para / brillo_medio)"
+      }
+    },
+    "stroke_sobre_footage": {
+      "_regla": "Todo texto sobre footage lleva stroke negro, incluso el que sobre fondo plano no lo necesita.",
+      "hook": 3,
+      "dato": 4,
+      "pie": 3,
+      "config_ae": "td.applyStroke=true; td.strokeColor=[0,0,0]; td.strokeWidth=N; td.strokeOverFill=false;"
+    },
+    "PROHIBIDO_sobre_footage": [
+      "Usar texto_dim o texto_faint para texto legible. Sobre footage son INVISIBLES. Todo texto va a color pleno (marca.paleta.texto) + stroke.",
+      "Confiar en que el acento de marca 'resalta solo'. El cyan sobre un tren blanco casi desaparece: necesita scrim igual."
+    ],
+    "orden_de_capas_correcto": "TEXTO (arriba) ... > INVENT_SCRIM > BROLL (abajo)"
+  },
+  "loop_percepcion": {
+    "_por_que": "Es lo unico que separa 'un script que mueve capas' de 'un editor que juzga su propio resultado'. Los MCP OSS de AE editan a ciegas. DITS no.",
+    "ciclo": [
+      "1. INTENCION  - brief -> carril + estructura de fases",
+      "2. EJECUCION  - DITS aplica presets via ae_/pr_ tools",
+      "3. PERCEPCION - ae_export_frame en cada timestamp critico",
+      "4. JUICIO     - evaluar el PNG contra el rubric (abajo)",
+      "5. CORRECCION - reparar y repetir 3-4 hasta pasar. Maximo 3 vueltas por frame."
+    ],
+    "timestamps_criticos_s": [
+      0.3,
+      1.0,
+      2.9,
+      "cada_corte_mayor",
+      "inicio_cta",
+      "ultimo_frame"
+    ],
+    "fallback_export": "Si ae_export_frame da timeout (saveFrameToPng bloquea con $.sleep), exportar 1 frame por render queue con output module PNG. El ojo tiene que ser 100% confiable.",
+    "_validado_en_vivo": {
+      "fecha": "2026-07-25",
+      "resultado": "OK. Bridge responde en ~2s. ae_get_project_info devolvio 69 items reales. ae_export_frame produjo PNG 1080x1920 RGBA valido.",
+      "BUG_CONFIRMADO": "El poll retorna ANTES de que el PNG termine de escribirse: el bridge reporto bytes=98489 cuando el archivo final pesaba 787625. El PNG queda integro, pero quien lea el archivo en el instante en que llega la respuesta puede leerlo a medio escribir.",
+      "FIX_OBLIGATORIO_PARA_EL_LOOP": "Antes de juzgar un frame, esperar a que el tamano del archivo se estabilice (2 lecturas iguales separadas ~300ms) o validar la firma PNG completa (cabecera 89504E47 + chunk IEND al final). Sin esto el juicio puede correr sobre una imagen truncada."
+    },
+    "_loop_completo_validado": {
+      "fecha": "2026-07-25",
+      "prueba": "Se construyo INVENT_TPL_B_SIGNATURE con DITS, se exporto, se juzgo contra el rubric, se corrigio y se re-juzgo.",
+      "v1_fallo": "densidad 13 palabras (max 5) + contraste 4.0:1 del neutro #6B6B6B sobre #0E0E0E (min 4.5:1)",
+      "v2_paso": "5/5 obligatorios. Densidad 5 palabras exactas, contraste ~7:1 con #9A9A9A.",
+      "leccion": "El frame v1 era esteticamente agradable y un humano lo habria aprobado. El rubric no. Ese es el valor del criterio explicito."
+    }
+  },
+  "operacion_dits": {
+    "_nota": "Comportamiento real medido en vivo el 2026-07-25. Necesario para que el loop no falle por causas mecanicas.",
+    "latencia": {
+      "lectura": "~2s (ae_get_project_info, ae_list_compositions, ae_export_frame)",
+      "primera_escritura": "hasta 66s — AE 'calienta' en la primera modificacion del proyecto",
+      "escrituras_siguientes": "<1s",
+      "TIMEOUT_RECOMENDADO": 150,
+      "_trampa": "Con timeout de 45s el cliente reporta fallo pero AE SI ejecuto el comando. Verificar el efecto antes de reintentar, o se duplican capas."
+    },
+    "concurrencia": "El bridge procesa comandos en paralelo. Para ediciones ordenadas, enviar SIEMPRE de forma secuencial y esperar cada resultado.",
+    "bugs_ARREGLADOS_2026-07-25": {
+      "_estado": "Los 7 arreglados en codigo y verificados en vivo (prueba e2e 10/10, con MP4 de salida). Se documentan porque explican por que el codigo es como es.",
+      "1_add_shape_layer": "ARREGLADO. Fallaba con 'TypeError: null is not an object': usaba nombres de display ('Contents'/'Size'/'Color') y el matchName equivocado del grupo ('ADBE Vector Shape - Group'). Ahora todo va por matchName y la posicion se aplica al TRANSFORM DE LA CAPA, no al path.",
+      "2_fillColor_escala": "ARREGLADO. normColor() normaliza: si algun componente es >1, divide por 255. Los defaults del schema pasaron de [255,...] a [1,...].",
+      "3_sin_tracking_ni_leading": "ARREGLADO. ae_add_text_layer acepta ya tracking, leading, leadingRatio, strokeWidth, strokeColor y strokeOverFill de forma nativa. Se acabo el escape hatch para tipografia.",
+      "4_export_frame_prematuro": "ARREGLADO. Espera a que el tamano se estabilice (3 lecturas iguales) Y verifica firma PNG + chunk IEND. Devuelve verified:true.",
+      "5_import_footage_item_equivocado": "ARREGLADO. Usa el retorno de importFile() en vez de proj.item(numItems), valida canImportAs, y ademas coloca el clip en la comp con fillFrame (escala a cubrir).",
+      "6_timeout_30s": "ARREGLADO. 300s por defecto, configurable con DITS_TIMEOUT_MS. El mensaje de timeout avisa de que AE pudo haber ejecutado igual y que reintentar duplica capas.",
+      "7_defaults_solo_en_zod": "ARREGLADO. Los defaults vivian solo en el schema zod; al escribir en el bridge directamente (scripts, pruebas) zod nunca corre y el texto salia alineado a la izquierda, saliendose del encuadre. El jsx aplica ahora sus propios defaults (justification 'center')."
+    },
+    "bugs_confirmados": {
+      "_que_es": "Trampas CONFIRMADAS en vivo cuyo arreglo vive dentro del tool correspondiente (no en un fix suelto). Se documentan para que ningun agente las vuelva a sufrir.",
+      "mascara_escala_y_anchor": {
+        "_verificado": "2026-07-26",
+        "gravedad": "ALTA, falla en silencio.",
+        "sintoma": "Una mascara circular sale diminuta y/o pegada al borde superior-izquierdo del footage.",
+        "causa": "(a) La mascara vive en el espacio de la capa SIN ESCALAR: en una capa al 28% un radio de 150px se ve como 42px. (b) Vertices centrados en [0,0] (esquina del footage) en vez del anchor (src/2).",
+        "regla": "r = radio_deseado / (escala/100); vertices centrados en (src.width/2, src.height/2). Resuelto dentro de ae_add_mask.",
+        "tool": "ae_add_mask"
+      },
+      "cache_de_footage": {
+        "_verificado": "2026-07-26",
+        "gravedad": "MEDIA, falla en silencio.",
+        "sintoma": "Cambias un archivo en disco conservando el nombre y AE sigue mostrando el ANTERIOR; parece que el parametro no hace nada.",
+        "causa": "AE cachea el footage por nombre y no re-lee del disco al reimportar.",
+        "regla": "ae_import_footage con reload:true refresca el item existente (mainSource.reload(), fallback replace(file)). Alternativa: nombres de archivo UNICOS por version.",
+        "tool": "ae_import_footage"
+      }
+    },
+    "trampa_indices_de_capa": {
+      "_gravedad": "ALTA, falla en silencio.",
+      "que_pasa": "addSolid/addText insertan en el indice 1 y desplazan todo. Un indice calculado ANTES de insertar ya apunta a otra capa.",
+      "caso_real": "El scrim acabo ENCIMA del titular y lo dejo gris. Ningun error: la capa se creo y moveBefore no se quejo.",
+      "regla": "Guardar SIEMPRE la referencia al objeto capa, nunca el indice. ae_add_scrim ya lo hace internamente."
+    },
+    "tools_nuevos_2026-07-25": {
+      "ae_render_comp": "EL ENTREGABLE. Antes solo existia add_to_render_queue, que ENCOLA pero nunca llama rq.render(): DITS componia y no podia exportar nada. Verificado: MP4 H.264 1080x1920 30fps + AAC 48kHz estereo.",
+      "ae_add_audio_layer": "Antes DITS no tenia NI UN tool de audio, asi que los 81 SFX del arsenal eran inservibles.",
+      "ae_set_audio_level": "dB + fades. Referencia Invent: voz -6 dB, musica bajo voz -20 dB (-24 en Signature).",
+      "ae_add_scrim": "Codifica la regla de tratamiento de fondo con el orden de capas correcto.",
+      "ae_set_comp_duration": "Ya existia en la libreria pero nunca se expuso como tool."
+    },
+    "recarga_en_caliente": "El panel CEP de AE es una COPIA del jsx, no un symlink: editar el repo no basta. 'python3 scripts/reload_aelib.py' sincroniza y reevalua AELib dentro de AE SIN reiniciar (clave si hay un proyecto sin guardar). Truco: dits_run_extendscript envuelve el script en una funcion, asi que hay que anexar '$.global.AELib = AELib;' al source antes del eval.",
+    "trampa_fuentes_variables": {
+      "_gravedad": "ALTA — falla en silencio, sin error, y arruina la pieza sin que nadie se entere.",
+      "sintoma": "Se pide un peso Bold via instancia de fuente variable (ej. 'SpaceGrotesk-Light_Bold'). AE ACEPTA el nombre y textDoc.font lo devuelve igual, pero RENDERIZA el master (Light). Solo se detecta VIENDO el frame.",
+      "causa": "macOS expone las instancias nombradas del variable como '<PSNameDelMaster>_<Estilo>'. AE resuelve al master y no aplica el eje wght.",
+      "regla": "Para AE usar SIEMPRE TTF ESTATICOS por peso. Si una familia solo trae variable, bajar los estaticos del repo upstream del autor o generarlos con fonttools varLib.instancer.",
+      "alcance": "11 de las 37 familias del arsenal tienen pesos NO fiables en AE por esta causa: Bodoni Moda, Bricolage Grotesque, DM Sans, Inter, Oswald, Outfit, Plus Jakarta Sans, Schibsted Grotesk, Sora, Teko, Unbounded. OJO: Inter es la tipografia de cuerpo de Encore. Las otras 26 familias son estaticas y seguras.",
+      "donde_verlo": "assets/fonts/FONT-MAP.json — el generador ya prefiere la estatica y deja lo descartado en 'instancias_variables_descartadas'. Un PS name con guion bajo = instancia variable = sospechoso.",
+      "como_detectarlo": "Es EXACTAMENTE lo que el loop de percepcion existe para atrapar. El eco de textDoc.font NO sirve como verificacion: hay que mirar el pixel.",
+      "resuelto_para": "Space Grotesk (estaticos Bold/Medium/Regular/Light instalados 2026-07-25).",
+      "bonus_verificado": "AE 2026 SI reconocio fuentes recien instaladas SIN reiniciar. Matiza el aprendizaje previo del vault ('AE cachea las fuentes al arrancar')."
+    }
+  },
+  "metodologia_viral": {
+    "_que_es": "Lo que RETIENE, no solo lo que monta bonito. Tecnicas de los editores de short-form con mejor retencion (2026), implementadas como TOOLS de DITS, no como consejos en un documento. Datos verificados 2026.",
+    "_regla_de_oro": "El ritmo, los zooms y los subtitulos son ESTRUCTURA. La tipografia y el color SIEMPRE salen de marcas[<marca>]. Si una tecnica 'viral' pide un color o fuente que no esta en los tokens de la marca, se descarta la TECNICA, no la identidad.",
+    "beat_cada_s": [
+      2,
+      4
+    ],
+    "pattern_interrupt_cada_s": 3.5,
+    "_pattern_interrupt": "Corte, cambio de escala/encuadre, zoom o entrada de texto. Sube el watch time 20-35%.",
+    "captions": {
+      "obligatorio": true,
+      "_por_que": "El 85% de los shorts se ven SIN SONIDO al empezar: el subtitulo ES el vehiculo del hook, no un extra.",
+      "palabras_por_cue": [
+        1,
+        3
+      ],
+      "resaltar_activa": true,
+      "_estilo": "Palabra activa en marca.paleta.acento; el resto en marca.paleta.texto. Stroke negro. Dentro de zona segura (nada en los 400px de abajo ni en los 130px de la derecha).",
+      "tool": "ae_add_captions"
+    },
+    "hook_frames": 3,
+    "_hook": "Tiene que haber MOVIMIENTO antes del frame 3, o el hook esta muerto.",
+    "punch_zoom": {
+      "de": 112,
+      "a": 100,
+      "dur_s": 0.25,
+      "tool": "ae_punch_zoom"
+    },
+    "b_roll_en_caidas": "Insertar b-roll en los puntos de caida sube la retencion 15-25%.",
+    "cortar_al_beat": "Los cortes caen sobre los golpes de la musica, no a ojo. Tool: ae_detect_beats -> pr_add_markers / builder de reels.",
+    "tools": {
+      "ae_add_captions": "Subtitulos palabra por palabra, activa resaltada (la tecnica de mayor impacto).",
+      "ae_punch_zoom": "Zoom rapido de enfasis sobre la palabra/momento clave.",
+      "ae_detect_beats": "Timestamps de los golpes de la musica para cortar al beat.",
+      "dits_audit_retention": "Auditoria TEMPORAL: tramos muertos, hook, captions, loop.",
+      "ae_add_mask": "Foco/spotlight/vineta con mascara (compensada por escala + centrada en anchor)."
+    }
+  },
+  "rubric": {
+    "_uso": "Claude evalua cada frame exportado contra esto. Un frame que falla un OBLIGATORIO se corrige, no se negocia.",
+    "obligatorio": [
+      {
+        "id": "legibilidad",
+        "check": "Todo texto se lee en un movil a tamano real. Contraste texto/fondo >= 4.5:1."
+      },
+      {
+        "id": "safe_area",
+        "check": "Nada critico dentro de top 220px / bottom 400px / lados 72px en 9:16."
+      },
+      {
+        "id": "jerarquia",
+        "check": "Existe UN foco evidente. Si el ojo duda donde ir, esta mal."
+      },
+      {
+        "id": "densidad",
+        "check": "Palabras en pantalla <= max_palabras_en_pantalla del carril."
+      },
+      {
+        "id": "colisiones",
+        "check": "Ningun elemento se solapa, corta o toca el borde sin intencion."
+      },
+      {
+        "id": "contraste_sobre_footage",
+        "check": "Si hay footage: existe scrim, todo el texto va a color pleno + stroke, y NINGUN texto usa texto_dim/texto_faint. Verificar contra la zona MAS CLARA del plano, no contra el promedio."
+      }
+    ],
+    "calidad": [
+      {
+        "id": "alineacion",
+        "check": "Los elementos comparten eje o grilla. Nada aterrizado al azar."
+      },
+      {
+        "id": "consistencia",
+        "check": "Tipografia y paleta corresponden al carril declarado."
+      },
+      {
+        "id": "tipografia_fina",
+        "check": "Sin viudas ni huerfanas. Tracking aplicado. Sin escalado no uniforme."
+      },
+      {
+        "id": "respiracion",
+        "check": "Margen suficiente. El aire es parte del diseno."
+      },
+      {
+        "id": "intencion",
+        "check": "Cada elemento justifica por que esta. Si no aporta, sobra."
+      }
+    ],
+    "temporal": [
+      {
+        "id": "sin_tramos_muertos",
+        "check": "Ningun tramo > 4s sin cambio visual (corte, zoom, texto o b-roll). Ritmo objetivo: un beat cada 2-4s."
+      },
+      {
+        "id": "hook_con_movimiento",
+        "check": "Algo se mueve antes del frame 3. Si el primer plano esta quieto, el hook esta muerto."
+      },
+      {
+        "id": "captions_presentes",
+        "check": "Hay subtitulos en todo tramo con voz. El 85% ve sin sonido: sin captions no hay hook."
+      }
+    ],
+    "_temporal_uso": "Estos NO se juzgan sobre un frame sino sobre la TIMELINE montada, con dits_audit_retention. Complementan el loop de percepcion (por-frame) con el eje del TIEMPO.",
+    "criterio_de_paso": "Por FRAME: los obligatorios en verde + al menos 4/5 de calidad. Por TIMELINE: los 3 checks temporales en verde (dits_audit_retention)."
+  },
+  "brecha_para_editar_como_los_dioses": {
+    "_estado": "Auditado 2026-07-25. Lo que falta, en orden de impacto.",
+    "1_el_ojo": {
+      "que": "ae_export_frame 100% confiable + fallback por render queue",
+      "por_que": "sin percepcion, todo lo demas es a ciegas",
+      "estado": "por validar en vivo"
+    },
+    "2_el_criterio": {
+      "que": "este archivo, consumido por DITS",
+      "estado": "hecho"
+    },
+    "3_el_arsenal": {
+      "que": "37 familias tipograficas + 419 nombres PostScript + 81 SFX",
+      "estado": "hecho"
+    },
+    "4_plantillas_aep": {
+      "que": ".aep parametrizados por carril, aplicados con ae_apply_preset",
+      "por_que": "calidad predecible en motion graphics; deja ExtendScript libre para lo fino",
+      "estado": "pendiente"
+    },
+    "5_broll": {
+      "que": "adquisicion on-demand por proyecto (Pexels/Pixabay API), no biblioteca estatica",
+      "por_que": "el b-roll generico se nota; el especifico se busca cuando se sabe que hace falta",
+      "estado": "pendiente, requiere API key"
+    },
+    "6_serializacion": {
+      "que": "el bridge procesa comandos en paralelo; ediciones largas necesitan orden garantizado",
+      "estado": "pendiente"
+    },
+    "7_musica": {
+      "que": "sin licencia de musica no hay entrega profesional. Epidemic/Artlist son de pago.",
+      "estado": "decision de compra pendiente"
+    }
+  }
+}

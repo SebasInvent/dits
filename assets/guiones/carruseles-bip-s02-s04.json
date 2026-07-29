@@ -1,0 +1,90 @@
+{
+  "_titulo": "Carruseles Build in Public — Semanas 2, 3 y 4",
+  "_regla": "Cada slide es un hecho verificable. Si no hay número o comportamiento real detrás, no entra.",
+  "outdir": "media/render/carruseles-bip",
+  "carruseles": [
+    {
+      "comp": "BIP_S02_MIE",
+      "titulo": "20 secretos que genera solo (y por qué el default es inseguro)",
+      "slides": [
+        "20 secretos que se generan solos en el deploy",
+        "Claves de 256 bits. Cero valores de plantilla",
+        "Cero secretos en el repositorio",
+        "Supabase Studio, MinIO y Portainer: todos tras login",
+        "Traefik emite y renueva los certificados solo",
+        "Postgres y Redis viven en la red interna. Sin puertos al host",
+        "Imágenes con tag fijo. Nunca :latest",
+        "El default de la mayoría de instaladores es inseguro",
+        "npx inventos"
+      ]
+    },
+    {
+      "comp": "BIP_S02_VIE",
+      "titulo": "Lo que cuesta de verdad un stack self-hosted",
+      "slides": [
+        "Lo que cuesta de verdad un stack self-hosted",
+        "Un VPS decente: entre 20 y 40 € al mes",
+        "Ahí caben Supabase, n8n, WhatsApp API, MinIO y Redis",
+        "Los mismos servicios gestionados: cientos al mes",
+        "Lo que pagas de más no es infraestructura: es no querer configurar",
+        "El costo real es tu tiempo la primera vez",
+        "Por eso lo automatizamos y lo regalamos"
+      ]
+    },
+    {
+      "comp": "BIP_S03_MIE",
+      "titulo": "API oficial de WhatsApp vs Evolution: cuándo usar cada una",
+      "slides": [
+        "API oficial de WhatsApp vs Evolution",
+        "Oficial: cuando el volumen es alto y el riesgo cero",
+        "Oficial: verificación de empresa y plantillas aprobadas",
+        "Oficial: el costo por conversación se acumula rápido",
+        "Evolution: cuando necesitas empezar esta semana",
+        "Evolution: control total, self-hosted, sin plantillas",
+        "Evolution: asumes el riesgo de bloqueo. Sé honesto con eso",
+        "La pregunta correcta no es cuál es mejor. Es cuánto puedes esperar"
+      ]
+    },
+    {
+      "comp": "BIP_S03_VIE",
+      "titulo": "Cómo diseño un flujo de automatización que no se rompe",
+      "slides": [
+        "Cómo diseño un flujo que no se rompe",
+        "Regla 1: todo nodo que llama afuera puede fallar. Asúmelo",
+        "Regla 2: reintentos con espera creciente, no en bucle",
+        "Regla 3: guarda el evento crudo antes de procesarlo",
+        "Regla 4: idempotencia. El mismo webhook dos veces no duplica nada",
+        "Regla 5: si falla, que avise. Un flujo mudo es un flujo roto",
+        "El 90 % de los flujos caídos fallan por la regla 4"
+      ]
+    },
+    {
+      "comp": "BIP_S04_MIE",
+      "titulo": "Qué modelo para qué tarea (y cuánto cuesta cada uno)",
+      "slides": [
+        "Qué modelo uso para qué tarea",
+        "Transformaciones mecánicas: sin modelo. Un script basta",
+        "Clasificar, extraer, resumir: el modelo pequeño y rápido",
+        "Arquitectura, seguridad, criterio: el modelo grande",
+        "Usar el grande para todo es quemar presupuesto",
+        "Usar el pequeño para todo es entregar mediocridad",
+        "Mi doctrina: gastar sin miedo donde crea valor",
+        "Y ahorrar sin piedad en lo mecánico"
+      ]
+    },
+    {
+      "comp": "BIP_S04_VIE",
+      "titulo": "Un mes construyendo en público: lo que salió y lo que rompí",
+      "slides": [
+        "Un mes construyendo en público",
+        "Le di After Effects a un agente. Funcionó",
+        "Encontré 10 bugs. Ninguno daba error: todos fallaban en silencio",
+        "El peor: pedir Bold y que renderice Light sin avisar",
+        "Perdí una tanda entera de render por guardarla donde no era",
+        "Se recuperó porque todo era reproducible desde un JSON",
+        "Lo que aprendí: si no lo puedes regenerar, no lo tienes",
+        "@inventagencyco"
+      ]
+    }
+  ]
+}

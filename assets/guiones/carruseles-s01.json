@@ -1,0 +1,70 @@
+{
+  "_titulo": "Carruseles Semana 01 — El diagnóstico",
+  "_formato": "4:5 · 1080x1350 · publicación 15:00 · objetivo guardados",
+  "outdir": "media/render/carruseles-s01",
+  "carruseles": [
+    {
+      "comp": "CAR_S01_LUN",
+      "titulo": "7 puertas que dejaste abiertas sin saberlo",
+      "slides": [
+        "7 puertas que dejaste abiertas sin saberlo",
+        "El Studio de Supabase sin autenticación",
+        "Postgres escuchando en 0.0.0.0",
+        "Sin HTTPS: las credenciales viajan en texto plano",
+        "Imágenes con :latest — nunca sabes qué está corriendo",
+        "Backups que nunca se probaron",
+        "El panel admin que sigue en /admin",
+        "No es que seas malo. Es que el default es inseguro"
+      ]
+    },
+    {
+      "comp": "CAR_S01_MAR",
+      "titulo": "Cosas que son un cambio pequeño",
+      "slides": [
+        "Cosas que “son un cambio pequeño”",
+        "Cambiar el logo. Y todo el sistema de assets",
+        "Agregar un campo. Y migrar la base entera",
+        "Solo el color del botón. Y el design system",
+        "Un idioma más. Y traducir 40 vistas",
+        "Por eso cotizamos por entregable, no por hora"
+      ]
+    },
+    {
+      "comp": "CAR_S01_MIE",
+      "titulo": "Cómo explicar la deuda técnica",
+      "slides": [
+        "Cómo explicarle la deuda técnica a alguien que no programa",
+        "La analogía: es una tarjeta de crédito",
+        "Interés compuesto: lo barato de hoy, caro en 6 meses",
+        "Señal 1: nadie quiere tocar ese archivo",
+        "Señal 2: cada arreglo rompe otras dos cosas",
+        "Señal 3: el único que lo entendía renunció",
+        "Se mide, se prioriza y se paga por partes"
+      ]
+    },
+    {
+      "comp": "CAR_S01_JUE",
+      "titulo": "El bus factor de tu equipo es 1",
+      "slides": [
+        "El bus factor de tu equipo es 1. Y eso es un riesgo",
+        "Si esa persona renuncia mañana, ¿qué pasa?",
+        "Síntoma: “eso pregúntaselo a Andrés”",
+        "Síntoma: no hay un README que sirva",
+        "Síntoma: el deploy es un ritual oral",
+        "La documentación no es burocracia. Es un seguro"
+      ]
+    },
+    {
+      "comp": "CAR_S01_VIE",
+      "titulo": "Lo que nadie prueba hasta que se cae",
+      "slides": [
+        "Lo que nadie prueba hasta que se cae",
+        "Picos de tráfico que nunca simulaste",
+        "Conexiones a la base que se agotan",
+        "El disco lleno de logs",
+        "El cron que corre dos veces",
+        "Probar el fallo antes de que ocurra"
+      ]
+    }
+  ]
+}

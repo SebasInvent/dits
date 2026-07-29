@@ -1,0 +1,15 @@
+{
+  "_titulo": "Prueba de layout — pantalla + webcam",
+  "comp": "BIP_SCREENCAST_TEST",
+  "marca": "invent",
+  "dur": 6,
+  "pantalla": "media/ui/inventos_2x.png",
+  "zoom": 1.0,
+  "y_pantalla": 900,
+  "webcam": "media/broll/mk_25575.mp4",
+  "titulo": "Self-hosting\nen un comando",
+  "y_titulo": 340,
+  "pie": "npx inventos",
+  "outdir": "media/render/screencast",
+  "crop_y": 420
+}

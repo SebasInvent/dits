@@ -1,0 +1,123 @@
+{
+  "_titulo": "Invent — Carril A (Performance) — 17s",
+  "carril": "A-performance",
+  "musica": "media/musica/mk_130.mp3",
+  "outdir": "media/render/reel",
+  "planos": [
+    {
+      "clip": "media/broll/mk_11.mp4",
+      "src": 3,
+      "dur": 2.0,
+      "txt": "TU CONTENIDO",
+      "size": 130,
+      "y": 860,
+      "_fase": "hook"
+    },
+    {
+      "clip": "media/broll/mk_1148.mp4",
+      "src": 5,
+      "dur": 1.6,
+      "txt": "NO VENDE",
+      "size": 155,
+      "y": 860,
+      "_fase": "hook"
+    },
+    {
+      "clip": "media/broll/mk_151.mp4",
+      "src": 2,
+      "dur": 1.8,
+      "txt": "PUBLICAS\nTODOS LOS DIAS",
+      "size": 100,
+      "y": 860,
+      "_fase": "problema"
+    },
+    {
+      "clip": "media/broll/mk_1606.mp4",
+      "src": 6,
+      "dur": 1.6,
+      "txt": "Y NADIE COMPRA",
+      "size": 105,
+      "y": 860,
+      "_fase": "problema"
+    },
+    {
+      "clip": "media/broll/mk_3428.mp4",
+      "src": 3,
+      "dur": 1.8,
+      "txt": "NO ES EL\nALGORITMO",
+      "size": 115,
+      "y": 860,
+      "_fase": "problema"
+    },
+    {
+      "clip": "media/broll/mk_4000.mp4",
+      "src": 2,
+      "dur": 1.8,
+      "txt": "ES EL CRITERIO",
+      "size": 110,
+      "y": 860,
+      "_fase": "problema"
+    },
+    {
+      "clip": "media/broll/mk_34562.mp4",
+      "src": 4,
+      "dur": 2.0,
+      "txt": "+300%",
+      "size": 200,
+      "y": 900,
+      "tipo": "dato",
+      "_fase": "proof"
+    },
+    {
+      "clip": "media/broll/mk_1606.mp4",
+      "src": 14,
+      "dur": 2.0,
+      "txt": "EN 30 DIAS",
+      "size": 115,
+      "y": 860,
+      "_fase": "proof"
+    },
+    {
+      "clip": "media/broll/mk_1148.mp4",
+      "src": 20,
+      "dur": 3.4,
+      "_fase": "cta",
+      "elementos": [
+        {
+          "tipo": "texto",
+          "txt": "INVENT",
+          "size": 150,
+          "y": 780,
+          "font": "display",
+          "color": "texto"
+        },
+        {
+          "tipo": "regla",
+          "y": 868,
+          "w": 140,
+          "h": 3,
+          "color": "acento"
+        },
+        {
+          "tipo": "texto",
+          "txt": "DEVELOPMENT ON DEMAND",
+          "size": 26,
+          "y": 932,
+          "font": "datos",
+          "color": "acento",
+          "tracking": 380
+        },
+        {
+          "tipo": "texto",
+          "txt": "@inventagencyco",
+          "size": 32,
+          "y": 1085,
+          "font": "datos",
+          "color": "texto",
+          "tracking": 120
+        }
+      ]
+    }
+  ],
+  "_nota": "Guion de ejemplo. Rutas de clip/musica de la sesion de prueba: cambialas por tu material. El plano 9 muestra el patron de CIERRE con multiples elementos."
+}

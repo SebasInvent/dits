@@ -1,0 +1,38 @@
+{
+  "_titulo": "Carruseles Build in Public — Semana 1 · DITS",
+  "_pilar": "🎬 DITS — el MCP que edita video solo",
+  "_formato": "4:5 · 1080x1350 · 15:00 · objetivo guardados",
+  "_regla": "Cada slide es un hecho verificable de la sesión real. Nada genérico.",
+  "outdir": "media/render/carruseles-bip-s01",
+  "carruseles": [
+    {
+      "comp": "BIP_S01_MIE",
+      "titulo": "8 bugs que encontré dándole After Effects a una IA",
+      "slides": [
+        "8 bugs que encontré dándole After Effects a una IA",
+        "Exporta el frame y responde antes de terminar de escribirlo",
+        "Le pides Bold. Acepta el nombre. Renderiza Light",
+        "El schema dice 255. ExtendScript espera 0 a 1",
+        "Los índices de capa se corren al insertar una nueva",
+        "La primera escritura tarda 66 segundos. Las demás, menos de 1",
+        "Importas un video y te devuelve otro archivo distinto",
+        "El salto de línea se imprime como texto literal",
+        "Ninguno da error. Todos fallan en silencio"
+      ]
+    },
+    {
+      "comp": "BIP_S01_VIE",
+      "titulo": "Cómo un agente juzga su propio trabajo",
+      "slides": [
+        "Cómo hago que un agente juzgue su propio trabajo",
+        "Monta la composición y exporta un frame",
+        "Mira el PNG. No el código: el pixel",
+        "Lo evalúa contra 6 reglas obligatorias",
+        "Legibilidad, zona segura, jerarquía, densidad",
+        "El v1 falló: 13 palabras cuando el máximo era 5",
+        "El v2 pasó. Mismo motor, otro criterio",
+        "Un humano habría aprobado el v1. El rubric no"
+      ]
+    }
+  ]
+}

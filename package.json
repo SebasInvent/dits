@@ -1,0 +1,45 @@
+{
+  "name": "dits-by-invent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP Server for Adobe After Effects & Premiere Pro - Professional video editing via LLMs",
+  "workspaces": [
+    "src/mcp-server"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "dev": "npm run dev --workspace=src/mcp-server",
+    "start": "npm run start --workspace=src/mcp-server",
+    "install:ae": "node scripts/install-ae-bridge.js",
+    "install:pr": "node scripts/install-pr-bridge.js",
+    "install:all": "npm run install:ae && npm run install:pr",
+    "postinstall": "npm run build",
+    "lint": "eslint src --ext .ts",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "adobe",
+    "after-effects",
+    "premiere-pro",
+    "video-editing",
+    "ai",
+    "opencode"
+  ],
+  "author": "Invent Agency",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0",
+    "tsx": "^4.16.0",
+    "vitest": "^2.0.0",
+    "eslint": "^9.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "pnpm@9.0.0"
+}

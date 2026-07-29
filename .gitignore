@@ -1,0 +1,52 @@
+# ── Dependencias y build ───────────────────────────────────────────────
+node_modules/
+dist/
+*.tsbuildinfo
+.venv/
+__pycache__/
+*.pyc
+
+# ── Material audiovisual ───────────────────────────────────────────────
+# 707 MB de b-roll, musica y renders. Ademas, el b-roll es material
+# licenciado de terceros: no se redistribuye.
+media/
+
+# SFX licenciados (142 MB)
+assets/sfx/
+
+# Las fuentes son libres (OFL) pero pesan 25 MB y se descargan del upstream.
+# Lo que si viaja es el mapeo de PostScript names, que es lo dificil de
+# reconstruir.
+assets/fonts/**
+!assets/fonts/FONT-MAP.json
+
+# Previews de plantillas: se regeneran con build_templates.py
+assets/presets/preview_*.png
+
+# ── Contenido de clientes ──────────────────────────────────────────────
+# Los guiones de campañas de clientes no son de este repo.
+assets/guiones/galeno-*.json
+assets/grabaciones/
+
+# ── Infraestructura ────────────────────────────────────────────────────
+# Los scripts del pipeline de publicacion llevan la IP del servidor y el
+# endpoint de S3. No van a un repo publico.
+scripts/dits-*.sh
+
+# ── Memoria de agentes ─────────────────────────────────────────────────
+# memory.db es la memoria vectorial del cerebro: contiene conocimiento
+# interno de Invent y de clientes. Nunca a un repo publico.
+.swarm/
+.claude-flow/
+.hive-mind/
+
+# ── Sistema y entorno ──────────────────────────────────────────────────
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+.claude/settings.local.json
+
+# gitignore antiguo, sustituido por este
+.gitignore.media

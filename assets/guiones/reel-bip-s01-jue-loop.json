@@ -1,0 +1,100 @@
+{
+  "_titulo": "S01 JUE — El loop: export → juicio → corrección",
+  "_pilar": "🎬 DITS",
+  "_estructura": "Alterna NARRACIÓN (b-roll con scrim + texto) y PRUEBA (la pieza real, scrim 0, sin nada encima). Nunca texto sobre texto.",
+  "carril": "A-performance",
+  "musica": "media/musica/mk_1210.mp3",
+  "outdir": "media/render/reels-bip",
+  "planos": [
+    {
+      "_rol": "narración",
+      "clip": "media/broll/mk_1730.mp4",
+      "src": 4,
+      "dur": 2.0,
+      "scrim": 58,
+      "txt": "LE DI AFTER EFFECTS\nA UN AGENTE",
+      "size": 96,
+      "y": 860
+    },
+    {
+      "_rol": "PRUEBA — la pieza que montó, sin nada encima",
+      "clip": "assets/presets/preview_INVENT_TPL_B_SIGNATURE.png",
+      "dur": 1.8,
+      "scrim": 0
+    },
+    {
+      "_rol": "narración",
+      "clip": "media/broll/mk_1808.mp4",
+      "src": 6,
+      "dur": 1.8,
+      "scrim": 58,
+      "txt": "EXPORTA UN FRAME\nY LO MIRA",
+      "size": 96,
+      "y": 860
+    },
+    {
+      "_rol": "PRUEBA — el frame que FALLÓ el rubric",
+      "clip": "assets/presets/preview_FOOTAGE_v1_falla.png",
+      "dur": 2.0,
+      "scrim": 0
+    },
+    {
+      "_rol": "narración — el veredicto",
+      "clip": "media/broll/mk_1730.mp4",
+      "src": 12,
+      "dur": 2.0,
+      "scrim": 62,
+      "txt": "EL PIE ERA\nINVISIBLE",
+      "size": 104,
+      "y": 860
+    },
+    {
+      "_rol": "PRUEBA — el frame corregido",
+      "clip": "assets/presets/preview_FOOTAGE_v3_pasa.png",
+      "dur": 2.0,
+      "scrim": 0
+    },
+    {
+      "_rol": "cierre",
+      "clip": "media/broll/mk_1730.mp4",
+      "src": 20,
+      "dur": 3.2,
+      "scrim": 55,
+      "elementos": [
+        {
+          "tipo": "texto",
+          "txt": "SE JUZGA\nA SÍ MISMO",
+          "size": 104,
+          "y": 760,
+          "font": "display",
+          "color": "texto"
+        },
+        {
+          "tipo": "regla",
+          "y": 900,
+          "w": 140,
+          "h": 3,
+          "color": "acento"
+        },
+        {
+          "tipo": "texto",
+          "txt": "LO DETECTO MIRANDO EL PIXEL",
+          "size": 22,
+          "y": 962,
+          "font": "datos",
+          "color": "acento",
+          "tracking": 250
+        },
+        {
+          "tipo": "texto",
+          "txt": "@inventagencyco",
+          "size": 32,
+          "y": 1100,
+          "font": "datos",
+          "color": "texto",
+          "tracking": 120
+        }
+      ]
+    }
+  ]
+}
