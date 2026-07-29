@@ -49,9 +49,17 @@ function install() {
     }
   }
 
-  // Create symlink
-  symlinkSync(sourcePath, targetDir, "dir");
-  console.log("✅ Symlink created:", targetDir);
+  // En Windows va COPIA REAL, no symlink: CEP 12 no sigue el enlace y el panel
+  // no carga (silenciosamente), y ademas mklink /D exige consola de admin.
+  // En macOS el symlink si funciona y evita tener dos copias del jsx.
+  if (process.platform === "darwin") {
+    symlinkSync(sourcePath, targetDir, "dir");
+    console.log("✅ Symlink created:", targetDir);
+  } else {
+    cpSync(sourcePath, targetDir, { recursive: true });
+    console.log("✅ Carpeta copiada:", targetDir);
+    console.log("   OJO: es una COPIA. Tras editar el jsx, corre reload_aelib.py");
+  }
 
   // Enable CEP debug mode across the CEP runtime versions modern AE ships with.
   // AE 2020-2026 can run CEP 10, 11 or 12; the PlayerDebugMode key must match the

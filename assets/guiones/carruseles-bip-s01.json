@@ -3,8 +3,23 @@
   "_pilar": "🎬 DITS — el MCP que edita video solo",
   "_formato": "4:5 · 1080x1350 · 15:00 · objetivo guardados",
   "_regla": "Cada slide es un hecho verificable de la sesión real. Nada genérico.",
+  "_dias": "MAR arquitectura · MIE bugs · JUE rubric. LUN y VIE viven en carruseles-bip-s01-PENDIENTES.json porque dependen de datos que aún no existen.",
   "outdir": "media/render/carruseles-bip-s01",
   "carruseles": [
+    {
+      "comp": "BIP_S01_MAR",
+      "titulo": "Cómo se le da After Effects a un agente",
+      "slides": [
+        "Le di After Effects a un agente. Así está cableado",
+        "After Effects no tiene API. Solo ExtendScript, de 1999",
+        "MCP, file-bridge, panel CEP, ExtendScript, After Effects",
+        "No hay red ni puertos. El agente escribe un JSON en una carpeta",
+        "El panel la lee cada 500 milisegundos y ejecuta dentro de AE",
+        "Sobrevive a que AE se reinicie, y corre igual en Mac y en Windows",
+        "38 tools: texto, formas, máscaras, keyframes, audio, render",
+        "Mover capas no era lo difícil. Verlas sí"
+      ]
+    },
     {
       "comp": "BIP_S01_MIE",
       "titulo": "8 bugs que encontré dándole After Effects a una IA",
@@ -16,12 +31,13 @@
         "Los índices de capa se corren al insertar una nueva",
         "La primera escritura tarda 66 segundos. Las demás, menos de 1",
         "Importas un video y te devuelve otro archivo distinto",
+        "Encolaba el render y nunca llamaba a renderizar",
         "El salto de línea se imprime como texto literal",
         "Ninguno da error. Todos fallan en silencio"
       ]
     },
     {
-      "comp": "BIP_S01_VIE",
+      "comp": "BIP_S01_JUE",
       "titulo": "Cómo un agente juzga su propio trabajo",
       "slides": [
         "Cómo hago que un agente juzgue su propio trabajo",

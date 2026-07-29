@@ -19,6 +19,10 @@ assets/sfx/
 # reconstruir.
 assets/fonts/**
 !assets/fonts/FONT-MAP.json
+# Los PostScript names de Windows NO coinciden con los de macOS
+# (SpaceGrotesk-Regular vs SpaceGrotesk-Light_Regular), asi que cada sistema
+# necesita el suyo y los dos tienen que viajar.
+!assets/fonts/FONT-MAP.windows.json
 
 # Previews de plantillas: se regeneran con build_templates.py
 assets/presets/preview_*.png

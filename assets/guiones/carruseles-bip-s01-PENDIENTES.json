@@ -1,0 +1,35 @@
+{
+  "_titulo": "Carruseles Semana 1 — LUNES y VIERNES (con huecos)",
+  "_ojo": "NO RENDERIZAR TAL CUAL. Los corchetes son huecos reales: si se renderizan, salen impresos en el PNG.",
+  "_lunes": "Es actualidad. Se completa el domingo con lo que salió esa semana. Si una noticia no cambia ninguna decisión, se cae del carrusel.",
+  "_viernes": "Los tres [DATO] solo existen al cerrar la semana. Sin ellos no se publica: el valor de la retro ES el número.",
+  "outdir": "media/render/carruseles-bip-s01",
+  "carruseles": [
+    {
+      "comp": "BIP_S01_LUN",
+      "titulo": "3 cosas que salieron esta semana",
+      "slides": [
+        "3 cosas que salieron esta semana y qué cambia",
+        "[NOTICIA 1: qué es, en una línea]",
+        "[NOTICIA 1: la decisión que cambia para quien construye]",
+        "[NOTICIA 2: qué es y qué decisión cambia]",
+        "[NOTICIA 3: qué es y qué decisión cambia]",
+        "[LO QUE YO CAMBIÉ esta semana por esto, con el número]",
+        "Cada lunes, lo que salió y qué hacer con eso"
+      ]
+    },
+    {
+      "comp": "BIP_S01_VIE",
+      "titulo": "Semana 1: qué salió, qué rompí, qué costó",
+      "slides": [
+        "Semana 1: qué salió, qué rompí, qué costó",
+        "[N] piezas publicadas y el primer long-form de DITS",
+        "Los 8 bugs del miércoles. Ninguno dio error",
+        "[HORAS] de trabajo. [USD] en tokens. [MIN] de render",
+        "[LO QUE PROBÉ Y DESCARTÉ, sin esto la retro es publicidad]",
+        "Semana 2: npx inventos levantando el stack sin cortes",
+        "Todo esto se publica mientras se construye"
+      ]
+    }
+  ]
+}

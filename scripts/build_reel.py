@@ -11,10 +11,10 @@ Ver _ORDEN_IDENTIDAD.
 Uso:
     python3 scripts/build_reel.py --guion mi_guion.json [--marca invent] [--no-render]
 """
-import argparse, json, os, subprocess, sys, time
+import argparse, json, os, shutil, subprocess, sys, time
 
-FFPROBE = "/opt/homebrew/bin/ffprobe"
-FFMPEG = "/opt/homebrew/bin/ffmpeg"
+FFPROBE = (shutil.which("ffprobe") or "ffprobe")
+FFMPEG = (shutil.which("ffmpeg") or "ffmpeg")
 
 
 def dur_clip(path):
@@ -46,11 +46,11 @@ def scrim_para(brillo):
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
-from dits_client import call, jsx, hex_rgb, export_frame  # noqa: E402
+from dits_client import call, jsx, hex_rgb, export_frame, cargar_criterio  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(AQUI, ".."))
 PRESET = os.path.join(REPO, "assets", "presets", "invent-criterio.json")
-CRIT = json.load(open(PRESET))
+CRIT = cargar_criterio(PRESET)
 
 
 def ruta(p):

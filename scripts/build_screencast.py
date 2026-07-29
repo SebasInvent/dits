@@ -15,11 +15,12 @@ import argparse, json, os, subprocess, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
-from dits_client import call, jsx, hex_rgb, export_frame  # noqa: E402
+from dits_client import call, jsx, hex_rgb, export_frame, cargar_criterio  # noqa: E402
+import shutil
 
 REPO = os.path.abspath(os.path.join(AQUI, ".."))
-CRIT = json.load(open(os.path.join(REPO, "assets", "presets", "invent-criterio.json")))
-FFMPEG = "/opt/homebrew/bin/ffmpeg"
+CRIT = cargar_criterio(os.path.join(REPO, "assets", "presets", "invent-criterio.json"))
+FFMPEG = (shutil.which("ffmpeg") or "ffmpeg")
 
 W, H = 1080, 1920
 ANCHO_PANTALLA = 1000      # deja 40 px de aire a cada lado

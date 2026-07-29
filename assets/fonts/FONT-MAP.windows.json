@@ -1,0 +1,50 @@
+{
+  "DejaVu Sans Mono Bold": {
+    "postscript": "DejaVuSansMono-Bold",
+    "familia": "DejaVu Sans Mono",
+    "estilo": "Bold",
+    "nombre_completo": "DejaVu Sans Mono Bold",
+    "archivo": "DejaVuSansMono-Bold.ttf",
+    "variable": false
+  },
+  "DejaVu Sans Mono Book": {
+    "postscript": "DejaVuSansMono",
+    "familia": "DejaVu Sans Mono",
+    "estilo": "Book",
+    "nombre_completo": "DejaVu Sans Mono",
+    "archivo": "DejaVuSansMono.ttf",
+    "variable": false
+  },
+  "Space Grotesk Bold": {
+    "postscript": "SpaceGrotesk-Bold",
+    "familia": "Space Grotesk",
+    "estilo": "Bold",
+    "nombre_completo": "Space Grotesk Bold",
+    "archivo": "SpaceGrotesk-Bold.ttf",
+    "variable": false
+  },
+  "Space Grotesk Light Regular": {
+    "postscript": "SpaceGrotesk-Light",
+    "familia": "Space Grotesk Light",
+    "estilo": "Regular",
+    "nombre_completo": "Space Grotesk Light",
+    "archivo": "SpaceGrotesk-Light.ttf",
+    "variable": false
+  },
+  "Space Grotesk Medium Regular": {
+    "postscript": "SpaceGrotesk-Medium",
+    "familia": "Space Grotesk Medium",
+    "estilo": "Regular",
+    "nombre_completo": "Space Grotesk Medium",
+    "archivo": "SpaceGrotesk-Medium.ttf",
+    "variable": false
+  },
+  "Space Grotesk Regular": {
+    "postscript": "SpaceGrotesk-Regular",
+    "familia": "Space Grotesk",
+    "estilo": "Regular",
+    "nombre_completo": "Space Grotesk Regular",
+    "archivo": "SpaceGrotesk-Regular.ttf",
+    "variable": false
+  }
+}

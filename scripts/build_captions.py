@@ -17,11 +17,15 @@ import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
-from dits_client import call, hex_rgb  # noqa: E402
+from dits_client import call, hex_rgb, cargar_criterio  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(AQUI, ".."))
 CRITERIO = os.path.join(REPO, "assets", "presets", "invent-criterio.json")
-VENV_PY = os.path.join(REPO, ".venv-dits", "bin", "python")
+# el venv de faster-whisper cuelga de bin/ en POSIX y de Scripts/ en Windows
+if sys.platform == "win32":
+    VENV_PY = os.path.join(REPO, ".venv-dits", "Scripts", "python.exe")
+else:
+    VENV_PY = os.path.join(REPO, ".venv-dits", "bin", "python")
 
 
 def resolver_marca(marca):
@@ -30,8 +34,7 @@ def resolver_marca(marca):
     La estructura de 'tipografia' varia por marca; se intenta el display en
     postscript y se cae a un default seguro con aviso.
     """
-    with open(CRITERIO) as f:
-        crit = json.load(f)
+    crit = cargar_criterio(CRITERIO)
     m = crit.get("marcas", {}).get(marca)
     if not m:
         raise SystemExit(f"marca desconocida '{marca}'. Opciones: {list(crit.get('marcas', {}))}")

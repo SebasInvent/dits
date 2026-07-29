@@ -5,7 +5,8 @@ Ejercita los 6 bugs arreglados + los 5 tools nuevos.
 """
 import glob, os, sys, time
 
-SCRIPTS = "/Users/Apple/Desktop/Invent Development/Dits by Invent/scripts"
+SCRIPTS = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(SCRIPTS)
 sys.path.insert(0, SCRIPTS)
 from dits_client import call, jsx, hex_rgb, export_frame  # noqa
 from build_templates import find_comp, borrar_comp, CRIT  # noqa
@@ -13,9 +14,17 @@ from build_templates import find_comp, borrar_comp, CRIT  # noqa
 COMP = "INVENT_E2E"
 M = CRIT["marcas"]["invent"]
 TP, PAL = M["tipografia"], M["paleta"]
-CLIP = "/private/tmp/claude-501/-Users-Apple-Desktop-Invent-Development-Invent/d6c7649a-287c-4099-99a9-c493562622fb/scratchpad/broll/mk_1606.mp4"
-SFX = sorted(glob.glob("/Users/Apple/Desktop/Invent Development/Dits by Invent/assets/sfx/07-riser-tension/*.wav"))
-OUTDIR = "/private/tmp/claude-501/-Users-Apple-Desktop-Invent-Development-Invent/d6c7649a-287c-4099-99a9-c493562622fb/scratchpad/out"
+
+# El material audiovisual vive en media/ y assets/sfx/, que no viajan por git
+# (ver .gitignore). Si falta, los pasos que dependen de el se SALTAN en vez de
+# romper la prueba: los demas siguen validando el setup de la maquina.
+_clips = sorted(glob.glob(os.path.join(REPO, "media", "broll", "*.mp4")))
+CLIP = _clips[0] if _clips else None
+SFX = sorted(glob.glob(os.path.join(REPO, "assets", "sfx", "07-riser-tension", "*.wav")))
+if not SFX:
+    for patron in ("*.wav", "*.mp3"):
+        SFX += sorted(glob.glob(os.path.join(REPO, "media", "musica", patron)))
+OUTDIR = os.path.join(REPO, "media", "render", "e2e")
 os.makedirs(OUTDIR, exist_ok=True)
 
 resultados = []
@@ -41,12 +50,16 @@ paso(1, "crear comp 1080x1920 6s", lambda: call("ae_create_composition", {
     "comp": COMP, "name": COMP, "width": 1080, "height": 1920, "duration": 6, "frameRate": 30}))
 
 # FIX: import_footage devolvia el item equivocado + ahora coloca y escala solo
-paso(2, "import_footage + fillFrame (FIX)", lambda: call("ae_import_footage", {
-    "filePath": CLIP, "comp": COMP, "layerName": "BROLL", "fillFrame": True, "startTime": -3}))
+if CLIP:
+    paso(2, "import_footage + fillFrame (FIX)", lambda: call("ae_import_footage", {
+        "filePath": CLIP, "comp": COMP, "layerName": "BROLL", "fillFrame": True,
+        "startTime": -3}))
 
-# NUEVO: scrim con el orden de capas correcto
-paso(3, "add_scrim 48% (NUEVO)", lambda: call("ae_add_scrim", {
-    "comp": COMP, "belowLayer": "BROLL", "opacity": 48}))
+    # NUEVO: scrim con el orden de capas correcto
+    paso(3, "add_scrim 48% (NUEVO)", lambda: call("ae_add_scrim", {
+        "comp": COMP, "belowLayer": "BROLL", "opacity": 48}))
+else:
+    print("  [2] sin b-roll en media/broll/ -> se saltan import_footage y scrim")
 
 # FIX: tracking/leading/stroke ahora son nativos, sin escape hatch
 paso(4, "add_text_layer con tracking+stroke (FIX)", lambda: call("ae_add_text_layer", {

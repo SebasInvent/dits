@@ -45,13 +45,18 @@
           "postscript": "SpaceGrotesk-Light",
           "peso": 300
         },
+        "_nota_mono": "Menlo solo existe en macOS. En Windows se usa DejaVu Sans Mono, que es su ancestro directo (Apple derivo Menlo de Bitstream Vera Mono, la misma raiz). Los builders aplican postscript_windows automaticamente via dits_client.cargar_criterio().",
         "datos": {
           "familia": "Menlo",
-          "postscript": "Menlo-Regular"
+          "postscript": "Menlo-Regular",
+          "familia_windows": "DejaVu Sans Mono",
+          "postscript_windows": "DejaVuSansMono"
         },
         "datos_bold": {
           "familia": "Menlo",
-          "postscript": "Menlo-Bold"
+          "postscript": "Menlo-Bold",
+          "familia_windows": "DejaVu Sans Mono",
+          "postscript_windows": "DejaVuSansMono-Bold"
         }
       },
       "paleta": {

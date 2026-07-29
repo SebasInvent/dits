@@ -1,11 +1,49 @@
 #!/usr/bin/env python3
 """Cliente del bridge de DITS + loop de percepcion con el fix del PNG."""
-import json, os, time, uuid
+import json, os, sys, time, uuid
 
 B = os.path.expanduser("~/Documents/dits-mcp-bridge")
 CMD, RES = os.path.join(B, "commands"), os.path.join(B, "results")
 os.makedirs(CMD, exist_ok=True)
 os.makedirs(RES, exist_ok=True)
+
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PRESET = os.path.join(_REPO, "assets", "presets", "invent-criterio.json")
+
+
+def cargar_criterio(ruta=PRESET):
+    """Carga el criterio aplicando los overrides de la plataforma.
+
+    Punto de carga UNICO: usarlo siempre en vez de json.load(open(PRESET)).
+
+    Algunas fuentes de marca no existen en los dos sistemas — Menlo es de
+    macOS y no se puede instalar en Windows. Cuando un token declara
+    `postscript_windows`, aqui se promueve a `postscript` al correr en
+    Windows. La identidad no cambia: cambia el archivo que la sirve.
+
+    AE falla EN SILENCIO con una fuente que no existe (cae a otra y renderiza
+    igual), asi que esto no se puede dejar a que "ya se vera en el render".
+    """
+    with open(ruta, encoding="utf-8") as f:
+        crit = json.load(f)
+
+    if sys.platform != "win32":
+        return crit
+
+    # ojo: 'marcas' y 'tipografia' mezclan tokens (dict) con notas sueltas
+    # (str), asi que hay que filtrar por tipo en los dos niveles.
+    for marca in crit.get("marcas", {}).values():
+        if not isinstance(marca, dict):
+            continue
+        tipografia = marca.get("tipografia", {})
+        if not isinstance(tipografia, dict):
+            continue
+        for token in tipografia.values():
+            if isinstance(token, dict) and token.get("postscript_windows"):
+                token["postscript"] = token["postscript_windows"]
+                if token.get("familia_windows"):
+                    token["familia"] = token["familia_windows"]
+    return crit
 
 
 def call(tool, params=None, app="aftereffects", timeout=150):

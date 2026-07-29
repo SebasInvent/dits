@@ -20,10 +20,10 @@ import argparse, json, os, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
-from dits_client import call, jsx, hex_rgb, export_frame  # noqa: E402
+from dits_client import call, jsx, hex_rgb, export_frame, cargar_criterio  # noqa: E402
 
 PRESET = os.path.join(AQUI, "..", "assets", "presets", "invent-criterio.json")
-CRIT = json.load(open(PRESET))
+CRIT = cargar_criterio(PRESET)
 
 
 def find_comp(nombre):
