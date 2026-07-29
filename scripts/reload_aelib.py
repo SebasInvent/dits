@@ -10,6 +10,7 @@ Por eso se anexa `$.global.AELib = AELib;` al source antes de evaluarlo.
 """
 import os
 import shutil
+import subprocess
 import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -71,7 +72,34 @@ def main():
     estado, total, faltan = jsx(script).split("|")
     print(f"AELib {estado} — {total} funciones verificadas")
     print("faltan:", faltan)
+
+    refirmar_si_windows()
     return 0 if faltan == "ninguna" else 1
+
+
+def refirmar_si_windows():
+    """En Windows el panel va FIRMADO, y acabamos de escribir dentro de el.
+
+    La recarga en caliente funciona igual (AE ya tiene el codigo en memoria),
+    pero la firma cubre el hash de los archivos: al tocar jsx/main.jsx deja de
+    cuadrar y CEP rechaza la extension en el SIGUIENTE arranque de AE, con un
+    "Signature verification failed" que no tiene nada que ver con lo que se
+    estaba haciendo. Se vuelve a firmar aqui para que eso no pase.
+    """
+    if sys.platform != "win32":
+        return
+    script = os.path.join(REPO, "parche-msi", "firmar_e_instalar_panel.ps1")
+    if not os.path.exists(script):
+        print("aviso: no encuentro firmar_e_instalar_panel.ps1 — el panel "
+              "quedara sin firma valida en el proximo arranque de AE")
+        return
+    r = subprocess.run(
+        ["powershell", "-ExecutionPolicy", "Bypass", "-File", script],
+        capture_output=True, text=True)
+    if r.returncode == 0:
+        print("panel re-firmado (la firma sigue valida para el proximo arranque)")
+    else:
+        print("aviso: fallo el re-firmado:", (r.stderr or r.stdout).strip()[:200])
 
 
 if __name__ == "__main__":
