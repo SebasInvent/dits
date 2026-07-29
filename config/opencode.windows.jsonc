@@ -1,0 +1,60 @@
+{
+  // Config de opencode para el MSI (Windows).
+  //
+  // Se mantiene aparte de opencode.jsonc para no romper la del Mac: las rutas
+  // son absolutas por diseno (opencode no expande ~ ni variables de entorno
+  // dentro de "command").
+  //
+  // OJO con la ruta del servidor: opencode.jsonc apunta a
+  // "dist/mcp-server/index.js", y ese archivo NO existe. El build (tsc con
+  // src/mcp-server/tsconfig.json) deja el binario en
+  // "src/mcp-server/dist/index.js", que es lo que se usa aqui. Conviene
+  // revisar tambien la del Mac.
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": {
+        "baseURL": "http://localhost:11434/v1"
+      },
+      "models": {
+        "qwen2.5-coder:27b": { "name": "Qwen2.5 Coder 27B (local)" },
+        "devstral-small:24b": { "name": "Devstral Small 24B (local)" },
+        "gemma4:27b": { "name": "Gemma 4 27B (local)" },
+        "deepseek-coder-v2:16b": { "name": "DeepSeek Coder V2 16B (local)" }
+      }
+    }
+  },
+  "model": "ollama/qwen2.5-coder:27b",
+  "mcp": {
+    "dits-ae": {
+      "type": "local",
+      "command": [
+        "node",
+        "C:\\Users\\Sebastian\\Desktop\\Invent Development\\Dits by Invent\\src\\mcp-server\\dist\\index.js"
+      ],
+      "enabled": true,
+      "environment": {
+        "DITS_APP": "aftereffects",
+        "BRIDGE_DIR": "C:\\Users\\Sebastian\\Documents\\dits-mcp-bridge"
+      }
+    },
+    "dits-pr": {
+      "type": "local",
+      "command": [
+        "node",
+        "C:\\Users\\Sebastian\\Desktop\\Invent Development\\Dits by Invent\\src\\mcp-server\\dist\\index.js"
+      ],
+      "enabled": false, // Premiere en Windows sigue sin validar
+      "environment": {
+        "DITS_APP": "premiere",
+        "BRIDGE_DIR": "C:\\Users\\Sebastian\\Documents\\dits-mcp-bridge"
+      }
+    }
+  },
+  "permission": {
+    "edit": "ask",
+    "delete": "ask"
+  }
+}

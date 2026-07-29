@@ -17,9 +17,14 @@ MCP server que expone Adobe After Effects y Premiere Pro a LLMs locales (via ope
 ### 2. CEP Panels (HTML5 + JS + ExtendScript)
 - **AE Panel**: `mcp-bridge-auto.jsx` — auto-poll cada 500ms
 - **PR Panel**: `MCP Bridge` — mismo bridge, comandos PR
-- **Instalación**: Symlink a `~/Library/Application Support/Adobe/CEP/extensions/`
+- **Instalación (macOS)**: Symlink a `~/Library/Application Support/Adobe/CEP/extensions/`
+- **Instalación (Windows)**: **copia real** (no symlink) en `%APPDATA%\Adobe\CEP\extensions\`, y **firmada**. CEP 12 no sigue el symlink, `mklink /D` exige consola de administrador, y en este equipo `PlayerDebugMode` no basta para saltar la verificación de firma.
 
 ### 3. ExtendScript Libraries (ES3)
+
+> **ES3 no trae `JSON`.** El panel envuelve cada llamada en `JSON.stringify(...)`, así que sin un polyfill `evalScript` devuelve cadena vacía y **todos** los tools fallan con un error mudo. El polyfill vive al inicio de `jsx/main.jsx`, que se evalúa en scope global.
+>
+> **Trampa del lenguaje:** en ExtendScript, `obj["-"]` sobre un objeto literal **no devuelve `undefined`** — devuelve algo truthy. Nunca uses `obj[caracter]` para tablas de escape o de lookup: usa comparación explícita. Una tabla de escapes indexada así corrompía toda cadena con guion (los nombres PostScript, por ejemplo).
 - **AE**: Comps, layers (text/shape/solid), effects, keyframes, expressions, render queue
 - **PR**: Project, sequences, timeline, clips, QE DOM (effects, transitions, trim), export
 

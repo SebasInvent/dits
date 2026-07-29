@@ -3,9 +3,16 @@
 
 Es la verdad de terreno: lo que AE/Premiere resuelven en textDoc.font.
 """
-import json, os, subprocess, collections
+import json, os, subprocess, collections, sys
 
-ARSENAL = "/Users/Apple/Desktop/Invent Development/Dits by Invent/assets/fonts"
+if sys.platform == "win32":
+    sys.exit("Este script lee `system_profiler`, que solo existe en macOS.\n"
+             "En Windows usa:  python scripts\\generar_font_map_windows.py")
+
+# Antes esto era una ruta absoluta del Mac de Sebastian y no servia en otra
+# maquina, ni siquiera en otro Mac.
+ARSENAL = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "fonts")
 OUT = os.path.join(ARSENAL, "FONT-MAP.json")
 
 # categoria por familia, desde la estructura del arsenal en disco

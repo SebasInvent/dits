@@ -23,6 +23,10 @@
   }
   // Music bed at -20 dB under the voiceovers
   app.beginSuppressDialogs();
+  // OJO: ruta absoluta del Mac de Sebastian, y de Downloads ademas. En otra
+  // maquina (o en el propio Mac tras vaciar Downloads) esto falla. Este script
+  // arma un carreel concreto ya entregado, asi que se deja como esta y se
+  // avisa: para reutilizarlo, mover el audio a media/musica/ y apuntar ahi.
   var mus = proj.importFile(new ImportOptions(new File("/Users/Apple/Downloads/Glass Launch.wav")));
   app.endSuppressDialogs(false);
   var ML = M.layers.add(mus);

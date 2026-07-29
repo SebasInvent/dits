@@ -95,6 +95,35 @@ defaults write com.adobe.CSXS.11 PlayerDebugMode 1
 reg add "HKCU\Software\Adobe\CSXS.11" /v PlayerDebugMode /t REG_SZ /d "1" /f
 ```
 
+> **En Windows, esto puede no bastar.** Verificado el 2026-07-29 sobre AE 2026 /
+> CEP 12: con `PlayerDebugMode=1` en CSXS.10/11/12, el manifest correcto y el
+> proceso corriendo con el mismo usuario, CEP seguia rechazando el panel con
+> `Signature verification failed` (en `%TEMP%\CEP12-AEFT.log`). La salida es
+> firmarlo, y esta automatizado:
+>
+> ```powershell
+> powershell -ExecutionPolicy Bypass -File parche-msi\firmar_e_instalar_panel.ps1
+> ```
+>
+> Hay que repetirlo cada vez que cambie algo dentro de
+> `src/cep-panels/after-effects`: al editar un archivo la firma deja de cuadrar
+> y AE rechaza el panel en el siguiente arranque. `reload_aelib.py` ya lo hace
+> solo.
+
+### 4-bis. Windows: fuentes de marca A NIVEL MAQUINA (requiere admin)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File parche-msi\instalar_fuentes_maquina.ps1
+```
+
+**After Effects NO ve las fuentes instaladas solo para el usuario actual**
+(`%LOCALAPPDATA%\Microsoft\Windows\Fonts`), y no avisa: acepta el nombre
+PostScript, te lo devuelve identico si se lo preguntas, y **renderiza otra
+tipografia en silencio**. Solo se detecta mirando el pixel del render.
+
+El resto del setup de Windows (ffmpeg, Python, venv, paneles) esta en
+`scripts\build-all.ps1`, el equivalente de `build-all.sh`.
+
 ### 5. Start Adobe Apps & Panels
 1. Open **After Effects** → `Window > Extensions > Dits MCP Bridge`
 2. Open **Premiere Pro** → `Edit > Preferences > Plug-ins > Enable developer mode` → Restart → `Window > Extensions > Dits MCP Bridge`

@@ -19,6 +19,9 @@ assets/sfx/
 # reconstruir.
 assets/fonts/**
 !assets/fonts/FONT-MAP.json
+# Los nombres PostScript de Windows NO son los de macOS, asi que el mapa de
+# cada sistema es una verdad de terreno distinta y las dos tienen que viajar.
+!assets/fonts/FONT-MAP.windows.json
 # Los PostScript names de Windows NO coinciden con los de macOS
 # (SpaceGrotesk-Regular vs SpaceGrotesk-Light_Regular), asi que cada sistema
 # necesita el suyo y los dos tienen que viajar.

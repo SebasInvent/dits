@@ -14,6 +14,7 @@ import argparse, json, os, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from dits_client import call, jsx, hex_rgb, export_frame, cargar_criterio  # noqa: E402
+import tipografia  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(AQUI, ".."))
 PRESET = os.path.join(REPO, "assets", "presets", "invent-criterio.json")
@@ -26,6 +27,12 @@ def ruta(p):
 
 W, H = 1080, 1350
 MARGEN = 96
+# El texto arranca en MARGEN y tiene que morir antes del margen opuesto.
+ANCHO_UTIL = W - 2 * MARGEN
+# Tracking del display, en milesimas de em (como lo cuenta AE). Se declara
+# aqui porque el wrap tiene que medir con el MISMO valor con el que se compone:
+# si no coinciden, la medicion miente.
+TRACKING_DISPLAY = -28
 
 
 def find_comp(n):
@@ -41,19 +48,15 @@ def borrar_comp(n):
       "ok";''')
 
 
-def envolver(texto, max_chars):
-    """Wrap por palabras. AE no ajusta solo: si no se parte, se sale del lienzo."""
-    palabras, lineas, actual = texto.split(), [], ""
-    for p in palabras:
-        if len(actual) + len(p) + 1 <= max_chars or not actual:
-            actual = f"{actual} {p}".strip()
-        else:
-            lineas.append(actual)
-            actual = p
-    if actual:
-        lineas.append(actual)
-    # salto de linea REAL. "\\n" imprimiria los dos caracteres literales en AE.
-    return "\n".join(lineas)
+def envolver(texto, ps_name, size, tracking):
+    """Wrap por ANCHO REAL. AE no ajusta solo: si no se parte, se sale.
+
+    Antes se cortaba contando caracteres, y como no todos miden igual salian
+    lineas pegadas al borde y viudas (una palabra sola en la ultima linea).
+    Ahora se mide con las metricas de la fuente. El salto es un "\\n" real:
+    escapado imprimiria los dos caracteres literales dentro de AE.
+    """
+    return tipografia.envolver(texto, ps_name, size, ANCHO_UTIL, tracking)
 
 
 def texto(comp, nombre, txt, ps, size, color, y, tracking, leading, t0, t1):
@@ -107,13 +110,13 @@ def construir(car, marca_id, comp_name, outdir):
               26, PAL["acento"] if portada else PAL["texto_dim"], 190, 200, 1.2, t0, t1)
 
         if portada:
-            size, maxc, y = 104, 15, 660
+            size, y = 104, 660
         elif cierre:
-            size, maxc, y = 88, 18, 700
+            size, y = 88, 700
         else:
-            size, maxc, y = 82, 19, 700
+            size, y = 82, 700
 
-        cuerpo = envolver(s, maxc)
+        cuerpo = envolver(s, TP["display"]["postscript"], size, TRACKING_DISPLAY)
         lineas = cuerpo.count("\n") + 1
         interlinea = size * 1.06
         # el ancla es la BASELINE de la primera linea y el bloque crece hacia
@@ -121,7 +124,7 @@ def construir(car, marca_id, comp_name, outdir):
         y_ini = y - (lineas - 1) * interlinea * 0.5
 
         texto(comp_name, f"T{i}", cuerpo, TP["display"]["postscript"],
-              size, PAL["texto"], y_ini, -28, 1.06, t0, t1)
+              size, PAL["texto"], y_ini, TRACKING_DISPLAY, 1.06, t0, t1)
 
         # la regla marca el cambio de registro: solo portada y cierre.
         # se coloca DEBAJO del bloque real, no a una distancia fija del ancla
